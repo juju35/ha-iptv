@@ -1,5 +1,6 @@
 # ha-iptv
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Marketplace Validation](https://github.com/juju35/ha-iptv/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-iptv/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-iptv/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-iptv/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-iptv)](https://github.com/juju35/ha-iptv/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-iptv/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-iptv/main/custom_components/iptv/brand/icon.png" alt="IPTV" width="120"></p>
 
@@ -48,6 +50,7 @@ Home Assistant queries the Xtream server itself, so it works even when the serve
 
 ## Installation
 
+<!-- ha-marketplace:exclude-start -->
 ### Via the Marketplace (recommended)
 
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-iptv&category=integration)
@@ -64,6 +67,7 @@ Or manually:
 1. Download `iptv.zip` from the [latest release](https://github.com/juju35/ha-iptv/releases/latest)
 2. Unzip it into `/config/custom_components/iptv/`
 3. Restart Home Assistant
+<!-- ha-marketplace:exclude-end -->
 
 ### Upgrading from 2.x (IPTV Xtream)
 
