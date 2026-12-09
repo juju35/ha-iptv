@@ -35,7 +35,7 @@ export class IptvPanel extends HTMLElement {
   static VERSION = IPTV_PANEL_VERSION;
 
   static STYLE = `
-    :host { display:block; min-height:100%; background:var(--primary-background-color); color:var(--primary-text-color);
+    :host { display:block; min-height:100%; background:transparent; color:var(--primary-text-color);
             --tone-good: var(--success-color, #43a047); --tone-warn: var(--warning-color, #ffa600); --tone-bad: var(--error-color, #db4437); }
     /* The top bar: the card's living room across the page (title, status, Add / Refresh / settings in its corner),
        as on the ENT ONE panel; the tabs under it, sticky */
