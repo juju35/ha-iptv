@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.38.9 - 2026-12-09
+
+### Fixes
+- The page background a theme sets behind every page (`ha-panel-background`, e.g. the ha-christmas scenery) now really shows behind the panel: Home Assistant paints the custom panel's wrapper with the page color, which hid it; the panel makes that wrapper transparent.
+
 ## 3.38.8 - 2026-12-09
 
 ### Fixes
