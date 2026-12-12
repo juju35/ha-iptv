@@ -8,5 +8,5 @@
  *
  * https://github.com/juju35/ha-iptv
  */
-export var IPTV_CARD_VERSION = '3.38.9';
+export var IPTV_CARD_VERSION = '3.38.10';
 export var IPTV_DOMAIN = 'iptv';

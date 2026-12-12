@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.38.10 - 2026-12-10
+
+### Fixes
+- Translations of the card and the panel: a card built before its language file had loaded, and not yet on the page (the masonry view adds its cards one by one, a cached view keeps them detached, the iOS app's cold start), stayed in English. Every element given a config is now redrawn once the file is in, attached or not. A file that fails to load is fetched again after 1, 2, 4, 8 then 16 s, and the language picked in Home Assistant is fetched at once along with the page's.
+- Buttons follow the ha-* charter: the card's popup buttons and the panel's buttons (Check now, Save, Create, Remove, Cancel…), filter chips and account settings / delete buttons are outlined on a see-through face instead of a tinted fill; the action of a block with an accent outline and accent text, a removal the same in red, the others neutral; 18 px radius (round icon buttons), 13 px medium text, same height. The card's stat tiles and the panel's overview tiles have a 10 px radius.
+
 ## 3.38.9 - 2026-12-09
 
 ### Fixes
