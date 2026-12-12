@@ -111,14 +111,19 @@ export class IptvPanel extends HTMLElement {
     .bar .links a:hover { background:var(--secondary-background-color); color:var(--primary-text-color); }
     .msg { font-size:12px; color:var(--secondary-text-color); }
     .msg.good, .msg.bad { color:var(--tone-text); }
-    .act { display:inline-flex; align-items:center; gap:6px; border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:500;
-           padding:7px 12px; border-radius:8px; --mdc-icon-size:16px; color:var(--primary-color);
-           background:color-mix(in srgb, var(--primary-color) 14%, transparent); }
-    .act:hover:not([disabled]) { background:color-mix(in srgb, var(--primary-color) 22%, transparent); }
-    .act.quiet { color:var(--primary-text-color); background:var(--secondary-background-color, rgba(127,127,127,.12)); }
+    /* No filled button (ha-* charter): an outline on a see-through face. The action of a block (.act) with an accent
+       outline, accent text and icon; the others (.quiet) neutral; a removal (.bad) in red. */
+    .act { display:inline-flex; align-items:center; gap:6px; cursor:pointer; font:inherit; font-size:13px; font-weight:500; box-sizing:border-box;
+           padding:6px 11px; border-radius:18px; --mdc-icon-size:16px; background:transparent;
+           border:1px solid color-mix(in srgb, var(--primary-color) 60%, transparent); color:color-mix(in srgb, var(--primary-color) 40%, var(--primary-text-color, #212121)); }
+    .act ha-icon { color:var(--primary-color); }
+    .act:hover:not([disabled]) { background:color-mix(in srgb, var(--primary-color) 8%, transparent); border-color:color-mix(in srgb, var(--primary-color) 40%, transparent); }
+    .act.quiet { color:var(--primary-text-color); border-color:color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+    .act.quiet ha-icon { color:inherit; }
     .act[disabled] { opacity:.5; cursor:default; }
-    .act.bad { color:var(--tone-text); background:color-mix(in srgb, var(--tone) 14%, transparent); }
-    .act.bad:hover:not([disabled]) { background:color-mix(in srgb, var(--tone) 22%, transparent); }
+    .act.bad { color:var(--tone-text); border-color:color-mix(in srgb, var(--tone) 60%, transparent); }
+    .act.bad ha-icon { color:var(--tone); }
+    .act.bad:hover:not([disabled]) { background:color-mix(in srgb, var(--tone) 8%, transparent); border-color:color-mix(in srgb, var(--tone) 40%, transparent); }
     /* Confirmation at the top of the account, like the card's popups */
     .confirm { display:flex; flex-direction:column; gap:8px; padding:10px 12px; border-radius:10px;
                border:1px solid color-mix(in srgb, var(--tone-bad) 45%, transparent); background:color-mix(in srgb, var(--tone-bad) 8%, transparent); }
@@ -268,14 +273,15 @@ export class IptvPanel extends HTMLElement {
     /* Over the subscriptions: state filter and tiles of the chart (as on the ENT ONE panel) */
     #overview { display:flex; flex-direction:column; gap:12px; } #overview:empty { display:none; }
     .filters { display:flex; flex-wrap:wrap; gap:8px; }
-    .fchip { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; min-height:30px; padding:0 12px; border-radius:16px; font-size:13px; box-sizing:border-box;
-             color:var(--secondary-text-color); background:var(--card-background-color, #fff); border:1px solid var(--divider-color, #e0e0e0); }
-    .fchip.on { color:var(--primary-text-color); border:1.5px solid #3f51b5; }
+    .fchip { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; min-height:30px; padding:0 12px; border-radius:18px; font-size:13px; font-weight:500;
+             box-sizing:border-box; color:var(--primary-text-color); background:transparent; border:1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+    .fchip:hover { background:color-mix(in srgb, var(--primary-color) 8%, transparent); border-color:color-mix(in srgb, var(--primary-color) 40%, transparent); }
+    .fchip.on { color:color-mix(in srgb, var(--primary-color) 40%, var(--primary-text-color, #212121)); border-color:color-mix(in srgb, var(--primary-color) 60%, transparent); }
     .fchip:focus-visible { outline:2px solid var(--primary-color); }
     .fchip .dot { width:7px; height:7px; border-radius:50%; background:var(--tone); }
     .fchip .dot.good { --tone:var(--tone-good); } .fchip .dot.warn { --tone:var(--tone-warn); } .fchip .dot.bad { --tone:var(--tone-bad); }
     .otiles { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; }
-    .otile { all:unset; box-sizing:border-box; display:flex; align-items:center; gap:12px; min-width:0; padding:12px 14px; border-radius:12px; cursor:pointer;
+    .otile { all:unset; box-sizing:border-box; display:flex; align-items:center; gap:12px; min-width:0; padding:12px 14px; border-radius:10px; cursor:pointer;
              background:var(--card-background-color, #fff); border:1px solid var(--divider-color, #e0e0e0); --c:#8a96a3; }
     .otile[disabled] { cursor:default; }
     .otile:not([disabled]):hover { border-color:color-mix(in srgb, var(--c) 55%, var(--divider-color, #e0e0e0)); }
@@ -307,15 +313,16 @@ export class IptvPanel extends HTMLElement {
              color:var(--tone-text); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .state:hover { text-decoration:underline; } .state:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; border-radius:4px; }
     .t-acts { display:flex; gap:6px; flex:none; }
-    .ico-btn { width:36px; height:36px; border:0; border-radius:10px; display:grid; place-items:center; cursor:pointer; --mdc-icon-size:18px;
-               color:var(--primary-text-color); background:var(--secondary-background-color, rgba(127,127,127,.12)); }
-    .ico-btn:hover { background:color-mix(in srgb, var(--primary-color) 14%, transparent); }
-    .ico-btn.bad { color:var(--tone-text); background:color-mix(in srgb, var(--tone) 12%, transparent); }
+    .ico-btn { width:36px; height:36px; box-sizing:border-box; border-radius:50%; display:grid; place-items:center; cursor:pointer; --mdc-icon-size:18px;
+               color:var(--primary-text-color); background:transparent; border:1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+    .ico-btn:hover { background:color-mix(in srgb, var(--primary-color) 8%, transparent); border-color:color-mix(in srgb, var(--primary-color) 40%, transparent); }
+    .ico-btn.bad { color:var(--tone); border-color:color-mix(in srgb, var(--tone) 60%, transparent); }
+    .ico-btn.bad:hover { background:color-mix(in srgb, var(--tone) 8%, transparent); border-color:color-mix(in srgb, var(--tone) 40%, transparent); }
     .ico-btn:focus-visible { outline:2px solid var(--primary-color); outline-offset:1px; }
     .alert { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; border-radius:12px; font-size:12.5px; line-height:1.4;
              color:var(--tone-text); background:color-mix(in srgb, var(--tone) 11%, transparent); --mdc-icon-size:18px; }
     .alert > span { flex:1; min-width:180px; }
-    .alert .act { padding:6px 10px; }
+    .alert .act { padding:5px 9px; }
     .act.bad.spin, .act.spin { opacity:.7; }
     .expiry .line b { font-weight:700; }
     .stats { gap:8px; }

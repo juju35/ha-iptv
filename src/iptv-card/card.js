@@ -71,7 +71,7 @@ export class IptvCard extends HTMLElement {
     .rem.warning, .rem.error { color: var(--ct); }
     .fill { height:100%; border-radius:3px; background: var(--c, var(--iptv-ok)); transition: width .6s ease; }
     .stats { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; }
-    .stat { display:flex; align-items:center; gap:5px; padding:3px 7px; border-radius:8px; min-width: 0;
+    .stat { display:flex; align-items:center; gap:5px; padding:3px 7px; border-radius:10px; min-width: 0;
             background: var(--secondary-background-color, rgba(127,127,127,.08)); }
     .stat ha-icon { color: var(--primary-color); --mdc-icon-size: 15px; flex: none; }
     .num { font-size: 14px; font-weight: 500; line-height: 1.2; white-space:nowrap; }
@@ -95,13 +95,15 @@ export class IptvCard extends HTMLElement {
     .field .hint { font-size:10px; color:var(--secondary-text-color); }
     .modal .err { color:var(--iptv-crit-text); font-size:12px; min-height:14px; }
     .modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:2px; }
-    .modal button.act { border-radius:8px; padding:8px 14px; font:inherit; font-size:13px; font-weight:500; width:auto; height:auto; }
-    .modal button.cancel { background:var(--secondary-background-color, rgba(127,127,127,.12)); color:var(--primary-text-color); }
-    .modal button.primary { background:color-mix(in srgb, var(--primary-color, #03a9f4) 16%, transparent); color:var(--primary-color, #03a9f4); }
-    .modal button.primary:hover:not([disabled]) { background:color-mix(in srgb, var(--primary-color, #03a9f4) 24%, transparent); }
+    /* No filled button (ha-* charter): an outline on a see-through face; the action of the popup with an accent
+       outline and accent text, Delete the same in red. */
+    .modal button.act { border-radius:18px; padding:7px 13px; font:inherit; font-size:13px; font-weight:500; width:auto; height:auto; box-sizing:border-box;
+                        background:transparent; border:1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color:var(--primary-text-color); }
+    .modal button.act:hover:not([disabled]) { background:color-mix(in srgb, var(--primary-color, #03a9f4) 8%, transparent); border-color:color-mix(in srgb, var(--primary-color, #03a9f4) 40%, transparent); }
+    .modal button.primary { border-color:color-mix(in srgb, var(--primary-color, #03a9f4) 60%, transparent); color:color-mix(in srgb, var(--primary-color, #03a9f4) 40%, var(--primary-text-color, #212121)); }
     .modal button.primary[disabled], .modal button.danger[disabled] { opacity:.6; cursor:default; }
-    .modal button.danger { background:color-mix(in srgb, var(--iptv-crit) 16%, transparent); color:var(--iptv-crit-text); }
-    .modal button.danger:hover:not([disabled]) { background:color-mix(in srgb, var(--iptv-crit) 24%, transparent); }
+    .modal button.danger { border-color:color-mix(in srgb, var(--iptv-crit) 60%, transparent); color:var(--iptv-crit-text); }
+    .modal button.danger:hover:not([disabled]) { background:color-mix(in srgb, var(--iptv-crit) 8%, transparent); border-color:color-mix(in srgb, var(--iptv-crit) 40%, transparent); }
     .view-row { display:flex; align-items:center; gap:8px; }
     .view-k { font-size:11px; color:var(--secondary-text-color); width:96px; flex:none; }
     .view-v { flex:1; min-width:0; font-size:13px; font-family:monospace; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; user-select:all; }
