@@ -1,5 +1,5 @@
 // ── End of the folded top bar ──
-import { IPTV_PANEL_GENERAL, IPTV_PANEL_HIDE_TOOLBAR, IPTV_PANEL_LIMITS, IPTV_PANEL_TABS, IPTV_PANEL_WARNING_DAYS, iptvPanelError, iptvPanelEsc, iptvPanelGlyph, iptvPanelScene, iptvPanelSceneSvg, iptvPanelSeverity, iptvPanelSubscriptions, iptvPanelSummary, iptvPanelT, iptvPanelTone } from "./core.js";
+import { IPTV_PANEL_GENERAL, IPTV_PANEL_HIDE_TOOLBAR, IPTV_PANEL_LIMITS, IPTV_PANEL_TABS, IPTV_PANEL_WARNING_DAYS, iptvPanelError, iptvPanelEsc, iptvPanelGlyph, iptvPanelScene, iptvPanelSceneSvg, iptvPanelSeverity, iptvPanelSubscriptions, iptvPanelSummary, iptvPanelT, iptvPanelCopyText, iptvPanelTone } from "./core.js";
 import { IPTV_PANEL_VERSION } from "./version.js";
 import { iptvPanelFold } from "./fold.js";
 import { IptvPanelI18n } from "./i18n/iptvpaneli18n.js";
@@ -1265,7 +1265,7 @@ export class IptvPanel extends HTMLElement {
   async _copy(acc, field, button) {
     try {
       var text = field === 'login' ? acc.login : (this._secrets[acc.entry_id]?.password ?? (await this._password(acc)));
-      await navigator.clipboard.writeText(text);
+      await iptvPanelCopyText(text, this.shadowRoot);
       button.classList.add('done');
       button.title = this._t('cred_copied');
       setTimeout(() => {

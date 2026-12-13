@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.39.1 - 2026-12-13
+
+### Fixes
+- **Copy over plain HTTP**: the panel's copy buttons (an account's login and password) failed when Home Assistant is reached over plain HTTP (its LAN address), where the browser has no Clipboard API; they now fall back to a hidden text field, removed at once so a password never stays in the page. The card's copy no longer shows its check mark when nothing was copied.
+
 ## 3.39.0 - 2026-12-13
 
 ### Features
