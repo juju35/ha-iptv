@@ -966,19 +966,29 @@ export class IptvCard extends HTMLElement {
     this._focusModal(modal, '.cancel');
   }
 
+  // The Clipboard API, else (plain HTTP, where it does not exist) a hidden textarea and execCommand('copy'), always
+  // removed; the check mark only when something was copied.
   async _copy(el, text) {
+    var copied = false;
     try {
       await navigator.clipboard.writeText(text);
+      copied = true;
     } catch (_e) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.readOnly = true;
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      this.shadowRoot.appendChild(ta);
       try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        this.shadowRoot.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        copied = Boolean(document.execCommand?.('copy'));
+      } catch (_e2) {
+        /* clipboard unavailable */
+      } finally {
         ta.remove();
-      } catch (_e2) { /* ignore */ }
+      }
     }
+    if (!copied) return;
     var icon = el.querySelector('ha-icon');
     icon.setAttribute('icon', 'mdi:check');
     el.classList.add('ok');
