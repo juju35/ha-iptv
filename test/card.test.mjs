@@ -16,8 +16,8 @@ const context = {
   setTimeout: () => 0,
 };
 vm.createContext(context);
-vm.runInContext(`${source}\nthis.iptv = { IptvCard, IptvMiniCard, IptvCardI18n, iptvErr, iptvLang, iptvLocale, iptvT, iptvFocusOf, iptvRefocus, iptvMask, iptvIsNight, iptvSceneState, iptvSceneSvg };`, context);
-const { IptvCard, IptvMiniCard, IptvCardI18n, iptvErr, iptvLang, iptvLocale, iptvT, iptvFocusOf, iptvRefocus, iptvMask, iptvIsNight, iptvSceneState, iptvSceneSvg } =
+vm.runInContext(`${source}\nthis.iptv = { IptvCard, IptvMiniCard, IptvCardI18n, iptvErr, iptvLang, iptvLocale, iptvT, iptvFocusOf, iptvRefocus, iptvMask, iptvIsNight, iptvSceneState, iptvRooftopSvg };`, context);
+const { IptvCard, IptvMiniCard, IptvCardI18n, iptvErr, iptvLang, iptvLocale, iptvT, iptvFocusOf, iptvRefocus, iptvMask, iptvIsNight, iptvSceneState, iptvRooftopSvg } =
   context.iptv;
 
 const placeholders = (s) => [...String(s).matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
@@ -667,15 +667,16 @@ test('illustrated header: night follows illustration_theme, then the dark mode a
   assert.equal(iptvIsNight({ states: {}, themes: { darkMode: false } }, { illustration_theme: 'auto' }), false);
 });
 
-test('illustrated header: the TV shows the worst state, with ids unique to each card', () => {
+test('illustrated header: the screen shows the worst state, without ids', () => {
   assert.equal(iptvSceneState('ok'), 'playing');
   assert.equal(iptvSceneState('warning'), 'playing');
   assert.equal(iptvSceneState('error'), 'offline');
   assert.equal(iptvSceneState('idle'), 'idle');
-  assert.match(iptvSceneSvg('playing', 3), /class="scene playing"[\s\S]*id="iptv-scr-3"[\s\S]*url\(#iptv-scr-3\)[\s\S]*LIVE/);
-  assert.match(iptvSceneSvg('offline', 4), /class="iptv-x"/);
-  assert.doesNotMatch(iptvSceneSvg('idle', 5), /LIVE|iptv-x/);
-  assert.match(IptvCard.CSS, /prefers-reduced-motion: reduce\) \{\s*\.iptv-show, \.iptv-led/);
+  assert.match(iptvRooftopSvg('playing', false), /class="scene playing"[\s\S]*LIVE/);
+  assert.doesNotMatch(iptvRooftopSvg('playing', true), / id="|url\(#/);
+  assert.match(iptvRooftopSvg('offline', false), /class="tv-x"/);
+  assert.doesNotMatch(iptvRooftopSvg('idle', false), /LIVE|tv-x/);
+  assert.match(IptvCard.CSS, /prefers-reduced-motion: reduce\) \{\s*\.tv-show, \.tv-wave, \.tv-led/);
 });
 
 test('illustrated header: the editors expose illustration and illustration_theme', () => {
