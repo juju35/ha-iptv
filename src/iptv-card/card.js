@@ -1,7 +1,8 @@
 // ── iptv-card ─────────────────────────────────────────────────────────────────
 import { IPTV_DOMAIN } from "./core.js";
 import { IPTV_SIZER, iptvBadge, iptvErr, iptvEsc, iptvFocusOf, iptvLang, iptvLocale, iptvMask, iptvRefocus, iptvStateIcon, iptvT, iptvWorstState, textWidth } from "./i18n-helpers.js";
-import { IPTV_BANNER_CSS, IPTV_THEMES, iptvIsNight, iptvSceneState, iptvSceneSvg } from "./illustrated-header.js";
+import { IPTV_BANNER_CSS, IPTV_THEMES, iptvIsNight, iptvSceneState } from "./illustrated-header.js";
+import { fitScene, iptvRooftopSvg } from "./rooftop.js";
 
 export var iptvUidSeq = 0;
 
@@ -191,7 +192,6 @@ export class IptvCard extends HTMLElement {
     if (config?.illustration_theme != null && !IPTV_THEMES.includes(config.illustration_theme)) {
       throw new Error('illustration_theme must be auto, day or night');
     }
-    if (this._uid == null) this._uid = ++iptvUidSeq;
     this._config = { warning_days: 7, ...config };
     // show_title: the header's title, hidden by the stylesheet
     this.toggleAttribute?.('hide-title', config.show_title === false);
@@ -394,7 +394,7 @@ export class IptvCard extends HTMLElement {
   // its top-right corner
   _banner(state, titles, acts) {
     var night = iptvIsNight(this._hass, this._config);
-    return `<div class="banner${night ? ' night' : ''}">${iptvSceneSvg(iptvSceneState(state), this._uid)}` +
+    return `<div class="banner${night ? ' night' : ''}">${iptvRooftopSvg(iptvSceneState(state), night)}` +
       `<div class="htext">${iptvBadge(state)}<div class="titles">${titles}</div></div><div class="acts">${acts}</div>` +
       '<div class="ground"></div></div>';
   }
@@ -641,6 +641,7 @@ export class IptvCard extends HTMLElement {
       t.classList.add('dot-only');
       if (title + pills() <= room) t.classList.remove('below');
     }
+    fitScene(this.shadowRoot, '.htext :is(.name, .chip, .msg, .r)', 0.62);
   }
 
   connectedCallback() {

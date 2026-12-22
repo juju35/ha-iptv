@@ -1,5 +1,6 @@
 // ── End of the folded top bar ──
-import { IPTV_PANEL_GENERAL, IPTV_PANEL_HIDE_TOOLBAR, IPTV_PANEL_LIMITS, IPTV_PANEL_TABS, IPTV_PANEL_WARNING_DAYS, iptvPanelError, iptvPanelEsc, iptvPanelGlyph, iptvPanelScene, iptvPanelSceneSvg, iptvPanelSeverity, iptvPanelSubscriptions, iptvPanelSummary, iptvPanelT, iptvPanelCopyText, iptvPanelTone } from "./core.js";
+import { iptvRooftopStyle, iptvRooftopSvg } from "../iptv-card/rooftop.js";
+import { IPTV_PANEL_GENERAL, IPTV_PANEL_HIDE_TOOLBAR, IPTV_PANEL_LIMITS, IPTV_PANEL_TABS, IPTV_PANEL_WARNING_DAYS, iptvPanelError, iptvPanelEsc, iptvPanelGlyph, iptvPanelScene, iptvPanelSeverity, iptvPanelSubscriptions, iptvPanelSummary, iptvPanelT, iptvPanelCopyText, iptvPanelTone } from "./core.js";
 import { IPTV_PANEL_VERSION } from "./version.js";
 import { iptvPanelFold } from "./fold.js";
 import { IptvPanelI18n } from "./i18n/iptvpaneli18n.js";
@@ -40,7 +41,7 @@ export class IptvPanel extends HTMLElement {
     /* The top bar: the card's living room across the page (title, status, Add / Refresh / settings in its corner),
        as on the ENT ONE panel; the tabs under it, sticky */
     .topbar { position:relative; }
-    .banner.page { height:90px; --scene-w:min(150px, 30%); }
+    .banner.page { height:90px; --scene-w:min(190px, 30%); --fade:14px; }
     .banner.page .htext { left:8px; }
     .banner.page .hmenu { flex:none; color:inherit; align-self:center; }
     .banner.page .hmenu:empty { display:none; }
@@ -204,15 +205,15 @@ export class IptvPanel extends HTMLElement {
     /* ── Redesign (3.36): the charte of the ha-* cards — illustrated banners, calm tiles, a glyph of state on each icon ── */
     .idle { --tone: #8a939e; }
     .idle { --tone-text: color-mix(in srgb, var(--tone) 50%, var(--primary-text-color)); }
-    /* The living-room banner of the card: a wall, the TV over its cabinet, a parquet strip; day and night */
-    .banner { position:relative; overflow:hidden; height:90px; --g:10px; --scene-w:min(102px, 34%);
-              background:#f2eee8; color:#1f2a37; --sub:#4a5563; }
-    .banner.big { height:130px; --scene-w:min(150px, 34%); }
-    .banner.night { background:#2a2f3d; color:#fff; --sub:rgba(255,255,255,.78); }
-    .banner .scene { position:absolute; right:12px; bottom:var(--g); height:calc(100% - var(--g) - 6px); width:var(--scene-w); }
-    .banner .ground { position:absolute; left:0; right:0; bottom:0; height:var(--g);
-                      background:repeating-linear-gradient(90deg, #c99a6b 0 38px, #b98a5c 38px 40px); box-shadow:inset 0 2px 0 #a97c50; }
-    .banner.night .ground { background:repeating-linear-gradient(90deg, #4a3a2c 0 38px, #3e3024 38px 40px); box-shadow:inset 0 2px 0 #5c4836; }
+    /* The rooftop banner of the card: the dusk sky, the big screen, the roof strip; day and night. --scene-w is the width
+       the text leaves the screen, --fade the city that shows left of it */${iptvRooftopStyle()}
+    .banner { position:relative; overflow:hidden; height:90px; --g:10px; --scene-w:min(108px, 34%); --fade:56px;
+              color:#1f2a37; --sub:#4a5563; }
+    .banner.big { height:130px; --scene-w:min(164px, 34%); }
+    .banner.night { color:#fff; --sub:rgba(255,255,255,.78); }
+    .banner .scene { position:absolute; right:0; bottom:var(--g); height:calc(100% - var(--g) - 6px); width:auto; aspect-ratio:230 / 80;
+                     -webkit-mask-image:linear-gradient(90deg, transparent calc(100% - var(--scene-w) - var(--fade)), #000 calc(100% - var(--scene-w) + 6px)); mask-image:linear-gradient(90deg, transparent calc(100% - var(--scene-w) - var(--fade)), #000 calc(100% - var(--scene-w) + 6px)); }
+    .banner .ground { position:absolute; left:0; right:0; bottom:0; height:var(--g); }
     .banner .htext { position:absolute; z-index:1; left:16px; top:0; bottom:var(--g); right:calc(var(--scene-w) + 60px);
                      display:flex; align-items:center; gap:14px; min-width:0; }
     .banner .titles { display:flex; flex-direction:column; gap:5px; min-width:0; }
@@ -244,26 +245,14 @@ export class IptvPanel extends HTMLElement {
     .banner .acts button ha-icon { display:inline-flex; }
     .spin ha-icon { animation:tv-spin 1s linear infinite; }
     /* One button (an account): the TV stands left of it; two (the big banner): under them */
-    .banner:has(.acts > *) .scene { right:54px; }
+    .banner:has(.acts > *) .scene { right:50px; }
     .banner:has(.acts > *) .htext { right:calc(var(--scene-w) + 70px); }
-    .banner:has(.acts > :nth-child(2)) .scene { right:14px; bottom:var(--g); height:calc(100% - var(--g) - 46px); }
+    .banner:has(.acts > :nth-child(2)) .scene { right:14px; bottom:var(--g); height:calc(100% - var(--g) - 46px); --fade:24px; }
     .banner:has(.acts > :nth-child(2)) .htext { right:calc(var(--scene-w) + 40px); }
-    /* The TV, its cabinet and what it shows (the card's picture) */
-    .tv-frame { fill:#20242c; } .tv-screen { fill:#3d6ec9; } .night .tv-screen { fill:#2b4a7a; }
-    .scene.offline .tv-screen, .scene.idle .tv-screen { fill:#1a1d22; }
-    .tv-sun { fill:#ffd65a; } .tv-hill { fill:#2e7d32; } .tv-show { animation:tv-show 4s ease-in-out infinite; }
-    .tv-live rect { fill:#e5484d; } .tv-live text { font:700 4.6px sans-serif; fill:#fff; }
-    .tv-x circle { fill:#e5484d; } .tv-x path { stroke:#fff; stroke-width:1.6; fill:none; }
-    .tv-glare { fill:#fff; opacity:.05; } .tv-led { fill:#43a047; } .scene.offline .tv-led { fill:#e5484d; }
-    .scene.idle .tv-led { fill:#ffa600; animation:tv-led 3s ease-in-out infinite; }
-    .tv-cab { fill:#c9b79c; } .tv-cab-top { fill:#b5a184; } .tv-cab-line { stroke:#a8946f; stroke-width:.6; fill:none; }
-    .night .tv-cab { fill:#3c4558; } .night .tv-cab-top { fill:#4a5468; } .night .tv-cab-line { stroke:#2c3445; }
-    @keyframes tv-show { 50% { opacity:.2; } }
-    @keyframes tv-led { 50% { opacity:.25; } }
     @keyframes tv-spin { to { transform:rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .tv-show, .tv-led, .spin ha-icon { animation:none !important; } }
+    @media (prefers-reduced-motion: reduce) { .spin ha-icon { animation:none !important; } }
     @media (max-width: 600px) {
-      .banner.big { height:150px; --scene-w:min(96px, 30%); }
+      .banner.big { height:150px; --scene-w:min(96px, 30%); --fade:10px; }
       .banner.big .htext { right:calc(var(--scene-w) + 16px); left:14px; align-items:flex-end; padding-bottom:12px; }
       .banner.big .badge { display:none; }
       .banner .htext { right:calc(var(--scene-w) + 20px); }
@@ -1072,7 +1061,7 @@ export class IptvPanel extends HTMLElement {
             <div class="sub-l">${esc(line.join(' · '))}</div>
           </div>
         </div>
-        ${iptvPanelSceneSvg(iptvPanelScene(worst), 'hero')}
+        ${iptvRooftopSvg(iptvPanelScene(worst), Boolean(this._hass?.themes?.darkMode))}
         <div class="acts">
           <button data-add title="${add}" aria-label="${add}"><ha-icon icon="mdi:plus"></ha-icon></button>
           <button data-refresh title="${refresh}" aria-label="${refresh}"><ha-icon icon="mdi:refresh"></ha-icon></button>
@@ -1306,7 +1295,7 @@ export class IptvPanel extends HTMLElement {
               <div class="sub-l mono">${esc(acc.provider === 'stalker' ? 'Stalker' : 'Xtream')} · ${esc(acc.url)}</div>
             </div>
           </div>
-          ${iptvPanelSceneSvg(scene, `acc-${esc(acc.entry_id)}`)}
+          ${iptvRooftopSvg(scene, Boolean(night))}
           <div class="acts"><button data-do="check" class="${busy === 'check' ? 'spin' : ''}" title="${checkLabel}" aria-label="${checkLabel}"${busy ? ' disabled' : ''}><ha-icon icon="mdi:stethoscope"></ha-icon></button></div>
           <div class="ground"></div>
         </div>

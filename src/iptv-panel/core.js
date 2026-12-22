@@ -112,26 +112,6 @@ export function iptvPanelScene(tone) {
   return { bad: 'offline', idle: 'idle' }[tone] || 'playing';
 }
 
-// The card's living-room TV over its cabinet (the right 102 × 80 of a 200 × 80 picture). `uid` keeps clip paths apart.
-export function iptvPanelSceneSvg(state, uid) {
-  var screen;
-  if (state === 'offline') {
-    screen = '<g class="tv-x" transform="translate(147 35)"><circle r="7"/><path d="M-3 -3 l6 6 M3 -3 l-6 6"/></g>';
-  } else if (state === 'idle') {
-    screen = '<path class="tv-glare" d="M150 13 h14 l-26 44 h-14 Z"/>';
-  } else {
-    screen = `<g clip-path="url(#tv-scr-${uid})"><g class="tv-show"><circle class="tv-sun" cx="128" cy="30" r="6"/><g transform="translate(128 30) scale(0.6)"><path d="M0 -12v-4M0 12v4M-12 0h-4M12 0h4M-8.5 -8.5l-2.8 -2.8M8.5 -8.5l2.8 -2.8M-8.5 8.5l-2.8 2.8M8.5 8.5l2.8 2.8" fill="none" stroke="#ffb512" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -3Q-5 -8 1 -8" fill="none" stroke="#fff5bf" stroke-linecap="round" stroke-width="1.5"/></g>` +
-      '<path class="tv-hill" d="M107 57 L130 40 L146 50 L164 36 L187 52 V57Z"/></g></g>' +
-      '<g class="tv-live"><rect x="111" y="16" width="18" height="6" rx="1"/><text x="120" y="20.6" text-anchor="middle">LIVE</text></g>';
-  }
-  return `<svg class="scene ${state}" viewBox="98 0 102 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">` +
-    `<defs><clipPath id="tv-scr-${uid}"><rect x="107" y="13" width="80" height="44"/></clipPath></defs>` +
-    '<rect class="tv-frame" x="104" y="10" width="86" height="50" rx="2"/><rect class="tv-screen" x="107" y="13" width="80" height="44"/>' +
-    `${screen}<circle class="tv-led" cx="186" cy="58.4" r=".9"/>` +
-    '<rect class="tv-cab" x="120" y="63" width="54" height="17" rx="1.5"/><rect class="tv-cab-top" x="120" y="63" width="54" height="2.4" rx="1"/>' +
-    '<path class="tv-cab-line" d="M147 67 V78 M124 71.5 H143 M151 71.5 H170"/></svg>';
-}
-
 // A small glyph on a tile's round icon: a tick, an exclamation mark or a cross, in a dot of the state colour
 export function iptvPanelGlyph(tone) {
   var d = { good: 'M7 12.5l3 3 7-7', warn: 'M12 7v6M12 16.5v.5' }[tone] || 'M8 8l8 8M16 8l-8 8';
