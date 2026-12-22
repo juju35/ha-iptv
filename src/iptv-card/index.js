@@ -4,6 +4,7 @@ import "./card-picker.js";
 import "./core.js";
 import "./i18n/iptvcardi18n.js";
 import "./i18n-helpers.js";
+import "./rooftop.js";
 import "./illustrated-header.js";
 import "./card.js";
 import "./mini-card.js";

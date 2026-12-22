@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.41.0 - 2026-12-22
+
+### Features
+- The illustrated header of the cards and of the panel is redrawn as a rooftop, at dusk and at night: the city, a satellite dish and a big screen on the parapet.
+- The screen shows a mosaic of live channels while the subscriptions are fine, standby when there is none and a red cross when one is in error; its light and its animations are kept.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 3.40.0 - 2026-12-22
 
 ### Features
