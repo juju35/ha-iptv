@@ -120,7 +120,7 @@ export function iptvPanelSceneSvg(state, uid) {
   } else if (state === 'idle') {
     screen = '<path class="tv-glare" d="M150 13 h14 l-26 44 h-14 Z"/>';
   } else {
-    screen = `<g clip-path="url(#tv-scr-${uid})"><g class="tv-show"><circle class="tv-sun" cx="128" cy="30" r="6"/>` +
+    screen = `<g clip-path="url(#tv-scr-${uid})"><g class="tv-show"><circle class="tv-sun" cx="128" cy="30" r="6"/><g transform="translate(128 30) scale(0.6)"><path d="M0 -12v-4M0 12v4M-12 0h-4M12 0h4M-8.5 -8.5l-2.8 -2.8M8.5 -8.5l2.8 -2.8M-8.5 8.5l-2.8 2.8M8.5 8.5l2.8 2.8" fill="none" stroke="#ffb512" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -3Q-5 -8 1 -8" fill="none" stroke="#fff5bf" stroke-linecap="round" stroke-width="1.5"/></g>` +
       '<path class="tv-hill" d="M107 57 L130 40 L146 50 L164 36 L187 52 V57Z"/></g></g>' +
       '<g class="tv-live"><rect x="111" y="16" width="18" height="6" rx="1"/><text x="120" y="20.6" text-anchor="middle">LIVE</text></g>';
   }
