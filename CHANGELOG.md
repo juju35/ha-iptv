@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.40.0 - 2026-12-22
+
+### Features
+- Add detail to the TV scene in the illustrated header.
+
 ## 3.39.1 - 2026-12-13
 
 ### Fixes
