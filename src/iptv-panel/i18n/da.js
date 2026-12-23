@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'IPTV-bjælken bliver',
   hide_all_hint: 'Fanerne rykker helt op',
   hide_non_admin_hint: 'Administratorer beholder bjælken',
+  network: 'Netværk',
+  network_hint: 'Hvordan udbydernes servere findes',
+  dns_system: 'Netværkets (standard)',
+  dns_custom: 'Brugerdefineret (DNS over HTTPS)',
+  f_dns_url: 'Resolverens adresse',
+  f_dns_hint: 'En krypteret resolver finder også servere, som netværkets DNS blokerer. Ved ændring kontrolleres alle konti igen.',
+  err_dns_url: 'Angiv en https://-adresse',
 };

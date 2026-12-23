@@ -6,7 +6,19 @@
         "description": "Choisis le type de fournisseur.",
         "menu_options": {
           "xtream": "Xtream Codes (identifiant / mot de passe)",
-          "stalker": "Stalker / Ministra (adresse MAC)"
+          "stalker": "Stalker / Ministra (adresse MAC)",
+          "dns": "DNS chiffré (fournisseur bloqué)"
+        }
+      },
+      "dns": {
+        "title": "DNS chiffré",
+        "description": "Un résolveur chiffré trouve aussi les serveurs que le DNS du réseau bloque. Le changer revérifie tous les comptes.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Adresse du résolveur"
+        },
+        "data_description": {
+          "custom_url": "Personnalisé (DNS sur HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Aucune liste française trouvée chez ce fournisseur (catégories live, VOD ou séries) : le compte n’est pas ajouté.",
       "french_unknown": "Impossible de lire les catégories de ce fournisseur pour vérifier les listes françaises.",
       "stream_ko": "Le flux vidéo de la chaîne de test ne se lit pas : le compte n'est pas ajouté.",
-      "empty_catalogue": "Le fournisseur n'a pas de catalogue chaînes / films / séries exploitable : le compte n'est pas ajouté."
+      "empty_catalogue": "Le fournisseur n'a pas de catalogue chaînes / films / séries exploitable : le compte n'est pas ajouté.",
+      "dns_url": "Saisissez une adresse https://"
     },
     "abort": {
       "already_configured": "Ce compte est déjà configuré",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} encore enregistré comme entrée tableau de bord du Marketplace",
       "description": "{name} est encore enregistré dans le Marketplace comme dépôt **Tableau de bord**, comme avant de devenir une intégration. Le Marketplace télécharge pour lui l'archive de l'intégration, ses installations et mises à jour échouent donc avec « {error} ». Désinstaller puis réinstaller ne suffit pas : l'entrée reste de type Tableau de bord.\n\n1. Dans **Paramètres → Marketplace**, désinstallez l'entrée {name} de type **Tableau de bord** si elle est installée.\n2. Ouvrez **Ajouter depuis un lien** et supprimez {repositories} sous **Ajoutés depuis des liens**.\n3. Ajoutez à nouveau `{url}` avec le type **Intégration**, mettez-le à jour depuis cette entrée, puis redémarrez.\n\nVos tableaux de bord continuent de fonctionner : l'intégration sert les mêmes cartes."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Celui du réseau (par défaut)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Personnalisé (DNS sur HTTPS)"
+      }
     }
   }
 }

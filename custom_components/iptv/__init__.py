@@ -17,6 +17,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from .const import BADGE_URL, CARD_URL, DOMAIN, LOGO_URL, PANEL_URL, VERSION
 from .coordinator import IptvConfigEntry, IptvCoordinator
+from .dns import async_setup_dns
 from .health import HealthMonitor
 from .legacy_dashboard import async_check_legacy_dashboard
 from .migrate import LEGACY_DOMAIN, async_migrate_legacy, async_restore_snapshot
@@ -52,6 +53,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             ),
         ]
     )
+    await async_setup_dns(hass)
     await async_register_panel(hass)
     # The sidebar badge module, loaded on every page (the panel's own JS loads only when the panel is open).
     add_extra_js_url(hass, f"{BADGE_URL}?v={VERSION}")

@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'Vrstica IPTV ostane',
   hide_all_hint: 'Zavihki se pomaknejo čisto na vrh',
   hide_non_admin_hint: 'Skrbniki obdržijo vrstico',
+  network: 'Omrežje',
+  network_hint: 'Kako se najdejo strežniki ponudnikov',
+  dns_system: 'DNS omrežja (privzeto)',
+  dns_custom: 'Po meri (DNS prek HTTPS)',
+  f_dns_url: 'Naslov razreševalnika',
+  f_dns_hint: 'Šifrirani razreševalnik najde tudi strežnike, ki jih blokira DNS omrežja. Ob spremembi se vsi računi znova preverijo.',
+  err_dns_url: 'Vnesite naslov https://',
 };

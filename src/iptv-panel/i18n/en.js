@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'The IPTV bar stays',
   hide_all_hint: 'The tabs move to the very top',
   hide_non_admin_hint: 'Administrators keep the bar',
+  network: 'Network',
+  network_hint: 'How the servers of the providers are found',
+  dns_system: "Network's (default)",
+  dns_custom: 'Custom (DNS over HTTPS)',
+  f_dns_url: 'Resolver address',
+  f_dns_hint: "An encrypted resolver also finds the servers that the network's DNS blocks. Changing it checks every account again.",
+  err_dns_url: 'Enter an https:// address',
 };

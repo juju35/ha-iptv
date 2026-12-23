@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'Die IPTV-Leiste bleibt',
   hide_all_hint: 'Die Tabs rücken ganz nach oben',
   hide_non_admin_hint: 'Administratoren behalten die Leiste',
+  network: 'Netzwerk',
+  network_hint: 'Wie die Server der Anbieter gefunden werden',
+  dns_system: 'DNS des Netzwerks (Standard)',
+  dns_custom: 'Benutzerdefiniert (DNS über HTTPS)',
+  f_dns_url: 'Adresse des Resolvers',
+  f_dns_hint: 'Ein verschlüsselter Resolver findet auch Server, die das DNS des Netzwerks sperrt. Eine Änderung prüft alle Konten erneut.',
+  err_dns_url: 'Gib eine https://-Adresse ein',
 };

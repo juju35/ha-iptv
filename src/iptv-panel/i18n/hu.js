@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'Az IPTV-sáv marad',
   hide_all_hint: 'A lapok a legtetejére kerülnek',
   hide_non_admin_hint: 'A rendszergazdák megtartják a sávot',
+  network: 'Hálózat',
+  network_hint: 'Hogyan találhatók meg a szolgáltatók szerverei',
+  dns_system: 'A hálózaté (alapértelmezett)',
+  dns_custom: 'Egyéni (DNS HTTPS-en keresztül)',
+  f_dns_url: 'A feloldó címe',
+  f_dns_hint: 'A titkosított feloldó a hálózat DNS-e által tiltott szervereket is megtalálja. Módosításkor minden fiók újra ellenőrzésre kerül.',
+  err_dns_url: 'Adj meg egy https:// címet',
 };

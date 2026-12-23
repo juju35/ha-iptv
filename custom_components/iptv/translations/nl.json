@@ -6,7 +6,19 @@
         "description": "Kies het type provider.",
         "menu_options": {
           "xtream": "Xtream Codes (gebruikersnaam / wachtwoord)",
-          "stalker": "Stalker / Ministra (MAC-adres)"
+          "stalker": "Stalker / Ministra (MAC-adres)",
+          "dns": "Versleutelde DNS (geblokkeerde aanbieder)"
+        }
+      },
+      "dns": {
+        "title": "Versleutelde DNS",
+        "description": "Een versleutelde resolver vindt ook servers die de DNS van het netwerk blokkeert. Na een wijziging worden alle accounts opnieuw gecontroleerd.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Adres van de resolver"
+        },
+        "data_description": {
+          "custom_url": "Aangepast (DNS over HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Geen Franse lijst gevonden bij deze provider (categorieën live, VOD of series): het account wordt niet toegevoegd.",
       "french_unknown": "Kon de categorieën van deze provider niet lezen om naar Franse lijsten te zoeken.",
       "stream_ko": "De videostream van het testkanaal speelt niet af: het account wordt niet toegevoegd.",
-      "empty_catalogue": "De provider heeft geen bruikbare catalogus met zenders / films / series: het account wordt niet toegevoegd."
+      "empty_catalogue": "De provider heeft geen bruikbare catalogus met zenders / films / series: het account wordt niet toegevoegd.",
+      "dns_url": "Voer een https://-adres in"
     },
     "abort": {
       "already_configured": "Dit account is al geconfigureerd",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} nog geregistreerd als dashboarditem in de Marketplace",
       "description": "{name} staat in de Marketplace nog geregistreerd als **Dashboard**-repository, zoals voordat het een integratie werd. De Marketplace downloadt er het archief van de integratie voor, dus installaties en updates mislukken met \"{error}\". Verwijderen en opnieuw installeren helpt niet: het item blijft een Dashboard-item.\n\n1. Verwijder in **Instellingen → Marketplace** het item {name} van het type **Dashboard** als het geïnstalleerd is.\n2. Open **Toevoegen via link** en verwijder {repositories} onder **Toegevoegd via links**.\n3. Voeg `{url}` opnieuw toe met het type **Integratie**, werk het daar bij en herstart.\n\nJe dashboards blijven werken: de integratie levert dezelfde kaarten."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Die van het netwerk (standaard)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Aangepast (DNS over HTTPS)"
+      }
     }
   }
 }
