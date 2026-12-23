@@ -363,7 +363,7 @@ The card and the panel are plain JavaScript served by the integration. Their sou
 
 1. Bump the version in `custom_components/iptv/manifest.json`, `VERSION` in `const.py`, `IPTV_CARD_VERSION` in `src/iptv-card/core.js` and `IPTV_PANEL_VERSION` in `src/iptv-panel/version.js`
 2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-iptv/blob/main/CHANGELOG.md)
-3. Push to `main`: the **Release** workflow creates the tag and the GitHub release with `iptv.zip` and the changelog section as notes
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it creates the tag and the GitHub release with `iptv.zip` and the changelog section as notes
 
 ## Translations
 
