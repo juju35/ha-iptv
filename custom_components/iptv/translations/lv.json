@@ -19,7 +19,7 @@
           "notify_service": "Sūtīt savienojuma datus uz"
         },
         "data_description": {
-          "url": "Ieskaitot portu, piem., http://server:8080",
+          "url": "Ieskaitot portu, piem., http://server:8080. Ar http:// jūsu piekļuves dati tiek sūtīti nešifrēti: izmantojiet https://, ja pakalpojuma sniedzējs to piedāvā.",
           "notify_service": "Neobligāti: paziņojumu pakalpojums (piem., notify.mobile_app_phone), kas pēc konta pievienošanas saņem serveri, lietotājvārdu (vai MAC adresi) un derīguma beigas, bet nekad paroli"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Sūtīt savienojuma datus uz"
         },
         "data_description": {
-          "url": "Ieskaitot portu, piem., http://portal:80",
+          "url": "Ieskaitot portu, piem., http://portal:80. Ar http:// jūsu piekļuves dati tiek sūtīti nešifrēti: izmantojiet https://, ja pakalpojuma sniedzējs to piedāvā.",
           "mac": "Formāts AA:BB:CC:DD:EE:FF",
           "notify_service": "Neobligāti: paziņojumu pakalpojums (piem., notify.mobile_app_phone), kas pēc konta pievienošanas saņem serveri, lietotājvārdu (vai MAC adresi) un derīguma beigas, bet nekad paroli"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC adrese"
         },
         "data_description": {
-          "url": "Ieskaitot portu, piem., http://server:8080",
+          "url": "Ieskaitot portu, piem., http://server:8080. Ar http:// jūsu piekļuves dati tiek sūtīti nešifrēti: izmantojiet https://, ja pakalpojuma sniedzējs to piedāvā.",
           "mac": "Formāts AA:BB:CC:DD:EE:FF",
           "password": "Atstājiet tukšu, lai saglabātu pašreizējo paroli"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC adrese"
         },
         "data_description": {
-          "url": "Ieskaitot portu, piem., http://server:8080",
+          "url": "Ieskaitot portu, piem., http://server:8080. Ar http:// jūsu piekļuves dati tiek sūtīti nešifrēti: izmantojiet https://, ja pakalpojuma sniedzējs to piedāvā.",
           "mac": "Formāts AA:BB:CC:DD:EE:FF",
           "password": "Atstājiet tukšu, lai saglabātu pašreizējo paroli"
         },

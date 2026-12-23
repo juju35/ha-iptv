@@ -19,7 +19,7 @@
           "notify_service": "Odoslať údaje o pripojení do"
         },
         "data_description": {
-          "url": "Vrátane portu, napr. http://server:8080",
+          "url": "Vrátane portu, napr. http://server:8080. Pri http:// sa prihlasovacie údaje prenášajú nešifrovane: použite https://, ak ho váš poskytovateľ ponúka.",
           "notify_service": "Voliteľné: služba upozornení (napr. notify.mobile_app_phone), ktorá po pridaní účtu dostane server, používateľské meno (alebo MAC adresu) a dátum vypršania, nikdy nie heslo"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Odoslať údaje o pripojení do"
         },
         "data_description": {
-          "url": "Vrátane portu, napr. http://portal:80",
+          "url": "Vrátane portu, napr. http://portal:80. Pri http:// sa prihlasovacie údaje prenášajú nešifrovane: použite https://, ak ho váš poskytovateľ ponúka.",
           "mac": "Formát AA:BB:CC:DD:EE:FF",
           "notify_service": "Voliteľné: služba upozornení (napr. notify.mobile_app_phone), ktorá po pridaní účtu dostane server, používateľské meno (alebo MAC adresu) a dátum vypršania, nikdy nie heslo"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC adresa"
         },
         "data_description": {
-          "url": "Vrátane portu, napr. http://server:8080",
+          "url": "Vrátane portu, napr. http://server:8080. Pri http:// sa prihlasovacie údaje prenášajú nešifrovane: použite https://, ak ho váš poskytovateľ ponúka.",
           "mac": "Formát AA:BB:CC:DD:EE:FF",
           "password": "Ak chcete zachovať súčasné heslo, nechajte prázdne"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC adresa"
         },
         "data_description": {
-          "url": "Vrátane portu, napr. http://server:8080",
+          "url": "Vrátane portu, napr. http://server:8080. Pri http:// sa prihlasovacie údaje prenášajú nešifrovane: použite https://, ak ho váš poskytovateľ ponúka.",
           "mac": "Formát AA:BB:CC:DD:EE:FF",
           "password": "Ak chcete zachovať súčasné heslo, nechajte prázdne"
         },

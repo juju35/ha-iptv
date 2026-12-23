@@ -19,7 +19,7 @@
           "notify_service": "Invia i dati di connessione a"
         },
         "data_description": {
-          "url": "Porta inclusa, ad es. http://server:8080",
+          "url": "Porta inclusa, ad es. http://server:8080. Con http:// le credenziali viaggiano in chiaro: usa https:// se il tuo fornitore lo offre.",
           "notify_service": "Facoltativo: servizio di notifica (ad es. notify.mobile_app_phone) che riceve il server, il nome utente (o l’indirizzo MAC) e la scadenza, mai la password una volta aggiunto l’account"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Invia i dati di connessione a"
         },
         "data_description": {
-          "url": "Porta inclusa, ad es. http://portal:80",
+          "url": "Porta inclusa, ad es. http://portal:80. Con http:// le credenziali viaggiano in chiaro: usa https:// se il tuo fornitore lo offre.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "notify_service": "Facoltativo: servizio di notifica (ad es. notify.mobile_app_phone) che riceve il server, il nome utente (o l’indirizzo MAC) e la scadenza, mai la password una volta aggiunto l’account"
         }
@@ -46,7 +46,7 @@
           "mac": "Indirizzo MAC"
         },
         "data_description": {
-          "url": "Porta inclusa, ad es. http://server:8080",
+          "url": "Porta inclusa, ad es. http://server:8080. Con http:// le credenziali viaggiano in chiaro: usa https:// se il tuo fornitore lo offre.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "password": "Lascia vuoto per mantenere la password attuale"
         }
@@ -60,7 +60,7 @@
           "mac": "Indirizzo MAC"
         },
         "data_description": {
-          "url": "Porta inclusa, ad es. http://server:8080",
+          "url": "Porta inclusa, ad es. http://server:8080. Con http:// le credenziali viaggiano in chiaro: usa https:// se il tuo fornitore lo offre.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "password": "Lascia vuoto per mantenere la password attuale"
         },

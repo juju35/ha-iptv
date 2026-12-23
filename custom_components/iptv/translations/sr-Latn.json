@@ -19,7 +19,7 @@
           "notify_service": "Pošalji podatke za povezivanje na"
         },
         "data_description": {
-          "url": "Sa portom, npr. http://server:8080",
+          "url": "Sa portom, npr. http://server:8080. Sa „http://“ vaši podaci za prijavu putuju nešifrovano: koristite „https://“ ako ga vaš provajder nudi.",
           "notify_service": "Opciono: usluga obaveštavanja (npr. notify.mobile_app_phone) koja prima server, korisničko ime (ili MAC adresu) i datum isteka, nikada lozinku, kada se nalog doda"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Pošalji podatke za povezivanje na"
         },
         "data_description": {
-          "url": "Sa portom, npr. http://portal:80",
+          "url": "Sa portom, npr. http://portal:80. Sa „http://“ vaši podaci za prijavu putuju nešifrovano: koristite „https://“ ako ga vaš provajder nudi.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "notify_service": "Opciono: usluga obaveštavanja (npr. notify.mobile_app_phone) koja prima server, korisničko ime (ili MAC adresu) i datum isteka, nikada lozinku, kada se nalog doda"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC adresa"
         },
         "data_description": {
-          "url": "Sa portom, npr. http://server:8080",
+          "url": "Sa portom, npr. http://server:8080. Sa „http://“ vaši podaci za prijavu putuju nešifrovano: koristite „https://“ ako ga vaš provajder nudi.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Ostavite prazno da zadržite trenutnu lozinku"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC adresa"
         },
         "data_description": {
-          "url": "Sa portom, npr. http://server:8080",
+          "url": "Sa portom, npr. http://server:8080. Sa „http://“ vaši podaci za prijavu putuju nešifrovano: koristite „https://“ ako ga vaš provajder nudi.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Ostavite prazno da zadržite trenutnu lozinku"
         },
