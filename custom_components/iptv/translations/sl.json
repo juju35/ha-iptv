@@ -6,7 +6,19 @@
         "description": "Izberite vrsto ponudnika.",
         "menu_options": {
           "xtream": "Xtream Codes (uporabniško ime / geslo)",
-          "stalker": "Stalker / Ministra (naslov MAC)"
+          "stalker": "Stalker / Ministra (naslov MAC)",
+          "dns": "Šifriran DNS (blokiran ponudnik)"
+        }
+      },
+      "dns": {
+        "title": "Šifriran DNS",
+        "description": "Šifrirani razreševalnik najde tudi strežnike, ki jih blokira DNS omrežja. Ob spremembi se vsi računi znova preverijo.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Naslov razreševalnika"
+        },
+        "data_description": {
+          "custom_url": "Po meri (DNS prek HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Pri tem ponudniku ni bilo najdenega francoskega seznama (kategorije v živo, VOD ali serij): račun ni dodan.",
       "french_unknown": "Kategorij tega ponudnika ni bilo mogoče prebrati za preverjanje francoskih seznamov.",
       "stream_ko": "Video pretok testnega kanala se ne predvaja: račun ni dodan.",
-      "empty_catalogue": "Ponudnik nima uporabnega kataloga kanalov / filmov / serij: račun ni dodan."
+      "empty_catalogue": "Ponudnik nima uporabnega kataloga kanalov / filmov / serij: račun ni dodan.",
+      "dns_url": "Vnesite naslov https://"
     },
     "abort": {
       "already_configured": "Ta račun je že nastavljen",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} je še vedno registriran kot vnos nadzorne plošče v Marketplace",
       "description": "{name} je v Marketplace še vedno registriran kot repozitorij tipa **Nadzorna plošča**, kot preden je postal integracija. Marketplace zanj prenese arhiv integracije, zato namestitve in posodobitve spodletijo z »{error}«. Odstranitev in ponovna namestitev ne pomagata: vnos ostane tipa Nadzorna plošča.\n\n1. V **Nastavitve → Marketplace** odstranite vnos {name} tipa **Nadzorna plošča**, če je nameščen.\n2. Odprite **Dodaj s povezave** in odstranite {repositories} pod **Dodano s povezav**.\n3. Znova dodajte `{url}` s tipom **Integracija**, ga od tam posodobite in znova zaženite.\n\nVaše nadzorne plošče še naprej delujejo: integracija ponuja iste kartice."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "DNS omrežja (privzeto)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Po meri (DNS prek HTTPS)"
+      }
     }
   }
 }

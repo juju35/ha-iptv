@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'Pasek IPTV pozostaje',
   hide_all_hint: 'Karty przesuwają się na samą górę',
   hide_non_admin_hint: 'Administratorzy zachowują pasek',
+  network: 'Sieć',
+  network_hint: 'Jak znajdowane są serwery dostawców',
+  dns_system: 'DNS sieci (domyślny)',
+  dns_custom: 'Własny (DNS przez HTTPS)',
+  f_dns_url: 'Adres resolvera',
+  f_dns_hint: 'Szyfrowany resolver znajduje też serwery blokowane przez DNS sieci. Zmiana powoduje ponowne sprawdzenie wszystkich kont.',
+  err_dns_url: 'Podaj adres https://',
 };

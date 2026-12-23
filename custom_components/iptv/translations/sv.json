@@ -6,7 +6,19 @@
         "description": "Välj leverantörstyp.",
         "menu_options": {
           "xtream": "Xtream Codes (användarnamn / lösenord)",
-          "stalker": "Stalker / Ministra (MAC-adress)"
+          "stalker": "Stalker / Ministra (MAC-adress)",
+          "dns": "Krypterad DNS (blockerad leverantör)"
+        }
+      },
+      "dns": {
+        "title": "Krypterad DNS",
+        "description": "En krypterad resolver hittar även servrar som nätverkets DNS blockerar. Vid ändring kontrolleras alla konton igen.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Resolverns adress"
+        },
+        "data_description": {
+          "custom_url": "Anpassad (DNS över HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Ingen fransk lista hittades hos den här leverantören (live-, VOD- eller seriekategorier): kontot läggs inte till.",
       "french_unknown": "Kunde inte läsa den här leverantörens kategorier för att söka efter franska listor.",
       "stream_ko": "Testkanalens videostream spelas inte upp: kontot läggs inte till.",
-      "empty_catalogue": "Leverantören har ingen användbar katalog med kanaler / filmer / serier: kontot läggs inte till."
+      "empty_catalogue": "Leverantören har ingen användbar katalog med kanaler / filmer / serier: kontot läggs inte till.",
+      "dns_url": "Ange en https://-adress"
     },
     "abort": {
       "already_configured": "Det här kontot är redan konfigurerat",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} fortfarande registrerat som dashboard-post i Marketplace",
       "description": "{name} är fortfarande registrerat i Marketplace som ett **Dashboard**-repository, som innan det blev en integration. Marketplace laddar ner integrationens arkiv för det, så installationer och uppdateringar misslyckas med \"{error}\". Att avinstallera och installera igen hjälper inte: posten förblir en Dashboard-post.\n\n1. Avinstallera under **Inställningar → Marketplace** posten {name} av typen **Dashboard** om den är installerad.\n2. Öppna **Lägg till från länk** och ta bort {repositories} under **Tillagda från länkar**.\n3. Lägg till `{url}` igen med typen **Integration**, uppdatera den därifrån och starta om.\n\nDina dashboards fungerar fortfarande: integrationen tillhandahåller samma kort."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Nätverkets (standard)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Anpassad (DNS över HTTPS)"
+      }
     }
   }
 }

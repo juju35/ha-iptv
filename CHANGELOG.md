@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 3.42.0 - 2026-12-23
+
+### Features
+- **Encrypted DNS**: a DNS picker in the panel (**Settings → Network**), and in the add flow for a first account — the network's (default), Cloudflare, Quad9, Google or a custom DNS over HTTPS address — for providers that the internet provider's DNS blocks. Every request of the integration goes through it: account and health checks, catalogue, channel stream test, adding or editing an account. Changing it checks every account again at once; the rest of Home Assistant keeps the network's DNS.
 
 ### Fixes
 - The forms say that a server in `http://` receives the credentials unencrypted.

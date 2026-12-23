@@ -88,7 +88,8 @@ _TO_LATIN |= {c.upper(): lat.capitalize() for c, lat in _TO_LATIN.items()}
 # Latin text allowed in Cyrillic Serbian: placeholders, URLs, identifiers, the MAC format, brands and acronyms
 _NOT_SERBIAN = re.compile(
     r"\{\w+\}|https?://\S+|\b\w+[._/]\S+|AA:BB:CC:DD:EE:FF"
-    r"|\b(IPTV|URL|MAC|VOD|API|OK|Xtream|Codes|Stalker|Ministra|Home Assistant|Recorder|xtream|stalker)\b"
+    r"|\b(IPTV|URL|MAC|VOD|API|OK|Xtream|Codes|Stalker|Ministra|Home Assistant|Recorder|xtream|stalker"
+    r"|HTTPS|https|Cloudflare|Google|Quad9)\b"
 )
 
 

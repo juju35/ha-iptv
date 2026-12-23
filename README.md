@@ -34,6 +34,7 @@ Home Assistant integration and Lovelace card that track one or several **IPTV su
 - Persistent notification a configurable number of days before expiration (7 by default)
 - **Calendar** per account with its expiration day, for the Home Assistant calendar, calendar cards and calendar triggers
 - `iptv_expiring` / `iptv_expired` events for automations
+- **Encrypted DNS** (Cloudflare, Quad9, Google or your own), for providers that your internet provider's DNS blocks
 - **Sidebar panel** (administrators), in two tabs: the subscriptions and their settings
 - Visual editor, refresh button
 - Fully compatible with Home Assistant dark mode
@@ -143,7 +144,7 @@ The integration adds an **IPTV** entry to the sidebar, shown to administrators o
 The panel's top bar is the card's living room, across the page (as on the ENT ONE panel): its TV shows the worst state (a live channel while everything is fine or expiring, a red cross as soon as one subscription fails, a dark screen in standby when there is none), with the title and its status (*To fix* or *All fine*), the number of subscriptions and the next expiration; **Add account**, **Refresh** and **Devices & services** are the round buttons in its corner. The tabs sit under it, the active one underlined, Subscriptions with the number to fix.
 
 - **Subscriptions**: drawn by the panel itself, at once, in the style of the card. On top, a filter by state (**All**, **To fix**, **Expiring soon**, **Active**) and four tiles: what to fix, the next expiration, how many answer (with the mean response time) and the connections in use — the To fix and expiring tiles filter too. Then one tile per subscription, the failing ones first, then the expiring ones: a glyph on its round icon (tick, exclamation mark, cross) and a coloured state line (a click opens the status entity), **Settings** (that account in the Settings tab) and **Remove account** at the top right, a message when something is wrong (server not answering, credentials refused, subscription ended, test channel down — with **Check now** — or the expiration coming), the expiration with the days left and how much of the subscription is left, channels, movies, series and connections (the slots as dots), then the health check, the French lists, the trial and when it was last checked; in a grid on a wide screen, one under the other on a phone;
-- **Settings**, one page at a time: the list on the left — **General** (the **Panel** entry) then **Accounts** (type, login, a glyph of their state on the icon, a • while one has unsaved changes) — and the chosen page on the right; on a phone, the list then the page, with **All accounts** to go back. An account's page opens on a banner with its state (the card's TV), its name, its server and **Check now**, then three groups of rows:
+- **Settings**, one page at a time: the list on the left — **General** (the **Panel** and **Network** entries) then **Accounts** (type, login, a glyph of their state on the icon, a • while one has unsaved changes) — and the chosen page on the right; on a phone, the list then the page, with **All accounts** to go back. An account's page opens on a banner with its state (the card's TV), its name, its server and **Check now**, then three groups of rows:
   - **Credentials**: username (or MAC address) and password, masked until you click the eye, with a copy button, and **Edit credentials** in place (server URL, username and password or MAC address; a blank password is kept);
   - **Account** (name — blank = the server name —, refresh interval, notification before expiration) and **Health check** (its interval, the stream test) — the same options and limits as **Configure**, saved with **Save**;
   - **Check now** (the stethoscope in the banner): refreshes the subscription and runs a health check right away (retries the setup of an account that failed to start);
@@ -151,6 +152,19 @@ The panel's top bar is the card's living room, across the page (as on the ENT ON
   - a link to the account's device. The cog in the top bar opens **Devices & services**.
 
   The **Panel** entry holds the panel's own settings, shared by every user: **Hide the top bar** — **No**, **For everyone** or **For non-administrators only**, saved as soon as it is chosen. The living-room banner is then hidden, the tabs stick to the top of the page, and on a phone the sidebar menu button moves in front of them.
+
+  The **Network** entry holds the **DNS** the providers' servers are looked up with, for every account:
+
+  | DNS | Lookup |
+  |---|---|
+  | Network's (default) | Home Assistant's usual DNS |
+  | Cloudflare (1.1.1.1), Google (8.8.8.8) | DNS over HTTPS |
+  | Quad9 (9.9.9.9) | DNS over TLS (port 853) |
+  | Custom | DNS over HTTPS, at the `https://` address you enter (e.g. `https://dns.example.com/dns-query`); the server must accept HTTP/1.1 |
+
+  The same picker is in **Add integration → IPTV → Encrypted DNS**, for a first account whose server is blocked (the panel only appears with an account).
+
+  Choose an encrypted one when an account shows **Unreachable**, or a redirection to another site, because your internet provider's DNS blocks the server. It applies to all the integration's requests (account and health checks, catalogue, stream test, adding or editing an account), and changing it checks every account again. Only the lookup changes: it doesn't get around a block of the server's address, and your player still uses its own DNS. If the resolver doesn't answer, the accounts show as unreachable: the network's DNS is not used instead, except for local names (`tv`, `tv.local`, `tv.lan`…).
 
   The banners follow the theme: the night picture with a dark theme, the day one with a light theme. The animations stop when the device asks for reduced motion.
 

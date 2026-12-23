@@ -26,7 +26,6 @@ from homeassistant.const import CONF_PASSWORD, CONF_URL, CONF_USERNAME
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.util import dt as dt_util
 
@@ -50,6 +49,7 @@ from .const import (
     PROVIDER_STALKER,
     PROVIDER_XTREAM,
 )
+from .dns import iptv_session
 from .registry_compat import entry_for_device
 
 SERVICE_EDIT_ACCOUNT = "edit_account"
@@ -87,7 +87,7 @@ def _entry_for_device(hass: HomeAssistant, device_id: str) -> ConfigEntry | None
 
 async def _validate(hass: HomeAssistant, provider: str, data: dict[str, Any]) -> str | None:
     """Same checks as adding an account; return an error key or None."""
-    session = async_get_clientsession(hass)
+    session = iptv_session(hass)
     url = normalize_url(data[CONF_URL])
     if provider == PROVIDER_STALKER:
         if not valid_mac(data.get(CONF_MAC, "")):

@@ -17,7 +17,6 @@ from homeassistant.config_entries import (
 )
 from homeassistant.const import CONF_PASSWORD, CONF_URL, CONF_USERNAME
 from homeassistant.core import callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     BooleanSelector,
     NumberSelector,
@@ -69,6 +68,7 @@ from .const import (
     PROVIDER_STALKER,
     PROVIDER_XTREAM,
 )
+from .dns import DNS_CHOICES, DNS_CUSTOM, async_dns_manager, valid_dns_url
 from .migrate import async_migrate_legacy
 from .naming import auto_title, is_auto_generated
 from .notify_add import async_send, notify_services
@@ -93,6 +93,15 @@ STALKER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_URL): TextSelector(TextSelectorConfig(type=TextSelectorType.URL)),
         vol.Required(CONF_MAC): TextSelector(),
+    }
+)
+
+DNS_SCHEMA = vol.Schema(
+    {
+        vol.Required("dns"): SelectSelector(
+            SelectSelectorConfig(options=list(DNS_CHOICES), mode=SelectSelectorMode.DROPDOWN, translation_key="dns")
+        ),
+        vol.Optional("custom_url"): TextSelector(TextSelectorConfig(type=TextSelectorType.URL)),
     }
 )
 
@@ -133,7 +142,7 @@ class IptvConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def _check_xtream(self, data: dict[str, Any], french: bool = False) -> dict[str, str]:
         client = XtreamClient(
-            async_get_clientsession(self.hass),
+            (await async_dns_manager(self.hass)).session(),
             data[CONF_URL],
             data[CONF_USERNAME],
             data[CONF_PASSWORD],
@@ -142,7 +151,10 @@ class IptvConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def _check_stalker(self, data: dict[str, Any], french: bool = False) -> dict[str, str]:
         client = StalkerClient(
-            async_get_clientsession(self.hass), data[CONF_URL], data[CONF_MAC], tz=self.hass.config.time_zone
+            (await async_dns_manager(self.hass)).session(),
+            data[CONF_URL],
+            data[CONF_MAC],
+            tz=self.hass.config.time_zone,
         )
         return await self._check(client, french)
 
@@ -313,7 +325,28 @@ class IptvConfigFlow(ConfigFlow, domain=DOMAIN):
         # Upgrading from iptv_xtream (< 3.0): move the existing accounts instead
         if count := await async_migrate_legacy(self.hass):
             return self.async_abort(reason="migrated", description_placeholders={"count": str(count)})
-        return self.async_show_menu(step_id="user", menu_options=[PROVIDER_XTREAM, PROVIDER_STALKER])
+        return self.async_show_menu(step_id="user", menu_options=[PROVIDER_XTREAM, PROVIDER_STALKER, "dns"])
+
+    async def async_step_dns(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """The DNS the servers are looked up with, for every account; then back to the provider type.
+
+        The panel has the same picker, but only once a first account is there.
+        """
+        manager = await async_dns_manager(self.hass)
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            url = user_input.get("custom_url", "").strip()
+            custom = user_input["dns"] == DNS_CUSTOM
+            if not custom or valid_dns_url(url):
+                await manager.async_update(user_input["dns"], url if custom else None)
+                return await self.async_step_user()
+            errors["custom_url"] = "dns_url"
+        return self.async_show_form(
+            step_id="dns",
+            data_schema=self.add_suggested_values_to_schema(DNS_SCHEMA, user_input or manager.settings),
+            errors=errors,
+            description_placeholders={"example": "https://dns.example.com/dns-query"},
+        )
 
     async def async_step_xtream(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}

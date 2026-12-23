@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'A barra IPTV mantém-se',
   hide_all_hint: 'Os separadores sobem ao topo',
   hide_non_admin_hint: 'Os administradores mantêm a barra',
+  network: 'Rede',
+  network_hint: 'Como são encontrados os servidores dos fornecedores',
+  dns_system: 'O da rede (predefinição)',
+  dns_custom: 'Personalizado (DNS sobre HTTPS)',
+  f_dns_url: 'Endereço do resolvedor',
+  f_dns_hint: 'Um resolvedor cifrado também encontra os servidores que o DNS da rede bloqueia. Ao alterá-lo, todas as contas são verificadas de novo.',
+  err_dns_url: 'Introduza um endereço https://',
 };

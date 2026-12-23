@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'Traka IPTV ostaje',
   hide_all_hint: 'Kartice se penju skroz gore',
   hide_non_admin_hint: 'Administratori zadržavaju traku',
+  network: 'Mreža',
+  network_hint: 'Kako se pronalaze serveri provajdera',
+  dns_system: 'DNS mreže (podrazumevano)',
+  dns_custom: 'Prilagođen (DNS preko HTTPS)',
+  f_dns_url: 'Adresa DNS servera',
+  f_dns_hint: 'Šifrovani DNS pronalazi i servere koje DNS mreže blokira. Posle promene svi nalozi se ponovo proveravaju.',
+  err_dns_url: 'Unesite adresu https://',
 };

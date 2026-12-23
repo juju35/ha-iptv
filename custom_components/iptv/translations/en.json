@@ -6,7 +6,19 @@
         "description": "Choose the provider type.",
         "menu_options": {
           "xtream": "Xtream Codes (username / password)",
-          "stalker": "Stalker / Ministra (MAC address)"
+          "stalker": "Stalker / Ministra (MAC address)",
+          "dns": "Encrypted DNS (blocked provider)"
+        }
+      },
+      "dns": {
+        "title": "Encrypted DNS",
+        "description": "An encrypted resolver also finds the servers that the network's DNS blocks. Changing it checks every account again.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Resolver address"
+        },
+        "data_description": {
+          "custom_url": "Custom (DNS over HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "No French list found on this provider (live, VOD or series categories): the account is not added.",
       "french_unknown": "Could not read the categories of this provider to check for French lists.",
       "stream_ko": "The test channel's video stream does not play: the account is not added.",
-      "empty_catalogue": "The provider has no usable channel / movie / series catalogue: the account is not added."
+      "empty_catalogue": "The provider has no usable channel / movie / series catalogue: the account is not added.",
+      "dns_url": "Enter an https:// address"
     },
     "abort": {
       "already_configured": "This account is already configured",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} still registered as a Marketplace dashboard entry",
       "description": "{name} is still registered in the Marketplace as a **Dashboard** repository, as before it became an integration. The Marketplace downloads the integration's archive for it, so its installs and updates fail with \"{error}\". Uninstalling and installing it again does not help: the entry stays a Dashboard one.\n\n1. In **Settings → Marketplace**, uninstall the {name} entry of type **Dashboard** if it is installed.\n2. Open **Add from link** and remove {repositories} under **Added from links**.\n3. Add `{url}` again with the type **Integration**, update it from there, then restart.\n\nYour dashboards keep working: the integration serves the same cards."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Network's (default)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Custom (DNS over HTTPS)"
+      }
     }
   }
 }

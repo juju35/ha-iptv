@@ -12,6 +12,11 @@ export var IPTV_PANEL_TABS = ['accounts', 'settings'];
 export var IPTV_PANEL_HIDE_TOOLBAR = ['off', 'all', 'non_admin'];
 // The Panel entry of the Settings list (its own settings), beside the accounts
 export var IPTV_PANEL_GENERAL = '__panel__';
+// The Network entry of the Settings list, and the resolvers it offers (iptv/dns_settings)
+export var IPTV_PANEL_NETWORK = '__network__';
+export var IPTV_PANEL_DNS = ['system', 'cloudflare', 'quad9', 'google', 'custom'];
+// Resolver names, the same in every language; the others are translated (dns_system, dns_custom)
+export var IPTV_PANEL_DNS_NAMES = { cloudflare: 'Cloudflare (1.1.1.1)', quad9: 'Quad9 (9.9.9.9)', google: 'Google (8.8.8.8)' };
 // Days left under which an active subscription is shown as expiring
 export var IPTV_PANEL_WARNING_DAYS = 7;
 

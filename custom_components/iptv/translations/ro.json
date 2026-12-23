@@ -6,7 +6,19 @@
         "description": "Alege tipul de furnizor.",
         "menu_options": {
           "xtream": "Xtream Codes (nume de utilizator / parolă)",
-          "stalker": "Stalker / Ministra (adresă MAC)"
+          "stalker": "Stalker / Ministra (adresă MAC)",
+          "dns": "DNS criptat (furnizor blocat)"
+        }
+      },
+      "dns": {
+        "title": "DNS criptat",
+        "description": "Un resolver criptat găsește și serverele blocate de DNS-ul rețelei. La schimbare, toate conturile sunt verificate din nou.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Adresa resolverului"
+        },
+        "data_description": {
+          "custom_url": "Personalizat (DNS prin HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Nicio listă franceză găsită la acest furnizor (categorii live, VOD sau seriale): contul nu este adăugat.",
       "french_unknown": "Categoriile acestui furnizor nu au putut fi citite pentru a verifica listele franceze.",
       "stream_ko": "Fluxul video al canalului de test nu pornește: contul nu este adăugat.",
-      "empty_catalogue": "Furnizorul nu are un catalog utilizabil de canale / filme / seriale: contul nu este adăugat."
+      "empty_catalogue": "Furnizorul nu are un catalog utilizabil de canale / filme / seriale: contul nu este adăugat.",
+      "dns_url": "Introdu o adresă https://"
     },
     "abort": {
       "already_configured": "Acest cont este deja configurat",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} încă înregistrat ca intrare tablou de bord în Marketplace",
       "description": "{name} este încă înregistrat în Marketplace ca depozit **Tablou de bord**, ca înainte de a deveni integrare. Marketplace descarcă pentru el arhiva integrării, așa că instalările și actualizările eșuează cu „{error}”. Dezinstalarea și reinstalarea nu ajută: intrarea rămâne de tip Tablou de bord.\n\n1. În **Setări → Marketplace**, dezinstalați intrarea {name} de tip **Tablou de bord** dacă este instalată.\n2. Deschideți **Adăugare din link** și eliminați {repositories} de la **Adăugate din linkuri**.\n3. Adăugați din nou `{url}` cu tipul **Integrare**, actualizați-l de acolo, apoi reporniți.\n\nTablourile de bord continuă să funcționeze: integrarea oferă aceleași carduri."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Cel al rețelei (implicit)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Personalizat (DNS prin HTTPS)"
+      }
     }
   }
 }

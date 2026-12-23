@@ -6,7 +6,19 @@
         "description": "Vælg udbydertypen.",
         "menu_options": {
           "xtream": "Xtream Codes (brugernavn / adgangskode)",
-          "stalker": "Stalker / Ministra (MAC-adresse)"
+          "stalker": "Stalker / Ministra (MAC-adresse)",
+          "dns": "Krypteret DNS (blokeret udbyder)"
+        }
+      },
+      "dns": {
+        "title": "Krypteret DNS",
+        "description": "En krypteret resolver finder også servere, som netværkets DNS blokerer. Ved ændring kontrolleres alle konti igen.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Resolverens adresse"
+        },
+        "data_description": {
+          "custom_url": "Brugerdefineret (DNS over HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Ingen fransk liste fundet hos denne udbyder (live-, VOD- eller seriekategorier): kontoen tilføjes ikke.",
       "french_unknown": "Kunne ikke læse denne udbyders kategorier for at tjekke for franske lister.",
       "stream_ko": "Testkanalens videostream kan ikke afspilles: kontoen tilføjes ikke.",
-      "empty_catalogue": "Udbyderen har intet brugbart katalog over kanaler / film / serier: kontoen tilføjes ikke."
+      "empty_catalogue": "Udbyderen har intet brugbart katalog over kanaler / film / serier: kontoen tilføjes ikke.",
+      "dns_url": "Angiv en https://-adresse"
     },
     "abort": {
       "already_configured": "Denne konto er allerede konfigureret",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} stadig registreret som dashboard-post i Marketplace",
       "description": "{name} er stadig registreret i Marketplace som et **Dashboard**-repository, som før det blev en integration. Marketplace downloader integrationens arkiv til det, så installationer og opdateringer fejler med \"{error}\". Afinstallation og geninstallation hjælper ikke: posten forbliver en Dashboard-post.\n\n1. Afinstaller under **Indstillinger → Marketplace** posten {name} af typen **Dashboard**, hvis den er installeret.\n2. Åbn **Tilføj fra link** og fjern {repositories} under **Tilføjet fra links**.\n3. Tilføj `{url}` igen med typen **Integration**, opdater den derfra, og genstart.\n\nDine dashboards fungerer stadig: integrationen leverer de samme kort."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Netværkets (standard)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Brugerdefineret (DNS over HTTPS)"
+      }
     }
   }
 }

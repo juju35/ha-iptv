@@ -6,7 +6,19 @@
         "description": "Válaszd ki a szolgáltató típusát.",
         "menu_options": {
           "xtream": "Xtream Codes (felhasználónév / jelszó)",
-          "stalker": "Stalker / Ministra (MAC-cím)"
+          "stalker": "Stalker / Ministra (MAC-cím)",
+          "dns": "Titkosított DNS (letiltott szolgáltató)"
+        }
+      },
+      "dns": {
+        "title": "Titkosított DNS",
+        "description": "A titkosított feloldó a hálózat DNS-e által tiltott szervereket is megtalálja. Módosításkor minden fiók újra ellenőrzésre kerül.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "A feloldó címe"
+        },
+        "data_description": {
+          "custom_url": "Egyéni (DNS HTTPS-en keresztül): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Ennél a szolgáltatónál nem található francia lista (élő, VOD vagy sorozat kategóriák): a fiók nem lett hozzáadva.",
       "french_unknown": "Nem sikerült beolvasni a szolgáltató kategóriáit a francia listák ellenőrzéséhez.",
       "stream_ko": "A tesztcsatorna videostreamje nem játszható le: a fiók nem lett hozzáadva.",
-      "empty_catalogue": "A szolgáltatónak nincs használható csatorna- / film- / sorozatkatalógusa: a fiók nem lett hozzáadva."
+      "empty_catalogue": "A szolgáltatónak nincs használható csatorna- / film- / sorozatkatalógusa: a fiók nem lett hozzáadva.",
+      "dns_url": "Adj meg egy https:// címet"
     },
     "abort": {
       "already_configured": "Ez a fiók már konfigurálva van",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "A(z) {name} még irányítópult-bejegyzésként szerepel a Marketplace-ben",
       "description": "A(z) {name} még mindig **Irányítópult** típusú tárolóként szerepel a Marketplace-ben, mint mielőtt integráció lett. A Marketplace az integráció archívumát tölti le hozzá, ezért a telepítések és frissítések ezzel a hibával állnak le: „{error}”. Az eltávolítás és újratelepítés nem segít: a bejegyzés Irányítópult típusú marad.\n\n1. A **Beállítások → Marketplace** alatt távolítsa el a(z) {name} **Irányítópult** típusú bejegyzést, ha telepítve van.\n2. Nyissa meg a **Hozzáadás linkről** lehetőséget, és törölje a(z) {repositories} tárolót a **Linkről hozzáadva** alatt.\n3. Adja hozzá újra: `{url}`, **Integráció** típussal, frissítse onnan, majd indítsa újra.\n\nAz irányítópultjai továbbra is működnek: az integráció ugyanazokat a kártyákat szolgálja ki."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "A hálózaté (alapértelmezett)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Egyéni (DNS HTTPS-en keresztül)"
+      }
     }
   }
 }

@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'De IPTV-balk blijft staan',
   hide_all_hint: 'De tabbladen gaan helemaal naar boven',
   hide_non_admin_hint: 'Beheerders houden de balk',
+  network: 'Netwerk',
+  network_hint: 'Hoe de servers van de aanbieders worden gevonden',
+  dns_system: 'Die van het netwerk (standaard)',
+  dns_custom: 'Aangepast (DNS over HTTPS)',
+  f_dns_url: 'Adres van de resolver',
+  f_dns_hint: 'Een versleutelde resolver vindt ook servers die de DNS van het netwerk blokkeert. Na een wijziging worden alle accounts opnieuw gecontroleerd.',
+  err_dns_url: 'Voer een https://-adres in',
 };

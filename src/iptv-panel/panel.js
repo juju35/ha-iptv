@@ -1,6 +1,6 @@
 // ── End of the folded top bar ──
 import { iptvRooftopStyle, iptvRooftopSvg } from "../iptv-card/rooftop.js";
-import { IPTV_PANEL_GENERAL, IPTV_PANEL_HIDE_TOOLBAR, IPTV_PANEL_LIMITS, IPTV_PANEL_TABS, IPTV_PANEL_WARNING_DAYS, iptvPanelError, iptvPanelEsc, iptvPanelGlyph, iptvPanelScene, iptvPanelSeverity, iptvPanelSubscriptions, iptvPanelSummary, iptvPanelT, iptvPanelCopyText, iptvPanelTone } from "./core.js";
+import { IPTV_PANEL_DNS, IPTV_PANEL_DNS_NAMES, IPTV_PANEL_GENERAL, IPTV_PANEL_HIDE_TOOLBAR, IPTV_PANEL_LIMITS, IPTV_PANEL_NETWORK, IPTV_PANEL_TABS, IPTV_PANEL_WARNING_DAYS, iptvPanelError, iptvPanelEsc, iptvPanelGlyph, iptvPanelScene, iptvPanelSeverity, iptvPanelSubscriptions, iptvPanelSummary, iptvPanelT, iptvPanelCopyText, iptvPanelTone } from "./core.js";
 import { IPTV_PANEL_VERSION } from "./version.js";
 import { iptvPanelFold } from "./fold.js";
 import { IptvPanelI18n } from "./i18n/iptvpaneli18n.js";
@@ -372,6 +372,12 @@ export class IptvPanel extends HTMLElement {
     this._panelSettings = { hide_toolbar: 'off' };
     this._generalStatus = null;
     this._generalBusy = false;
+    // The DNS the providers are looked up with (iptv/dns_settings); null until read. `_dnsDraft` is the custom
+    // address being typed ({url}), kept until it is saved or another resolver is chosen
+    this._dns = null;
+    this._dnsDraft = null;
+    this._dnsStatus = null;
+    this._dnsBusy = false;
   }
 
   // /iptv-config/<tab> opens that tab (Home Assistant sets the route; the base address is Subscriptions)
@@ -530,6 +536,94 @@ export class IptvPanel extends HTMLElement {
     });
   }
 
+  async _loadDns() {
+    try {
+      var res = await this._hass.callWS({ type: 'iptv/dns_settings' });
+      if (!IPTV_PANEL_DNS.includes(res?.dns) || this._dnsBusy) return;
+      var changed = res.dns !== this._dns?.dns || res.custom_url !== this._dns?.custom_url;
+      this._dns = res;
+    } catch (err) {
+      console.error('IPTV panel: could not read the DNS settings', err);
+    }
+    // Not over an address being typed
+    if (changed && !this._dnsDraft) this._renderGeneral();
+  }
+
+  // Saved at once for every account, which the integration then checks again through the new resolver
+  async _saveDns(changes) {
+    this._dnsBusy = true;
+    this._dnsStatus = null;
+    this._renderGeneral();
+    try {
+      var res = await this._hass.callWS({ type: 'iptv/update_dns_settings', ...changes });
+      if (res?.ok) {
+        this._dns = res.settings;
+        this._dnsDraft = null;
+        this._dnsStatus = { tone: 'good', text: this._t('saved') };
+      } else this._dnsStatus = { tone: 'bad', text: this._t(res?.error === 'dns_url' ? 'err_dns_url' : 'err_generic') };
+    } catch (err) {
+      console.error('IPTV panel: could not save the DNS settings', err);
+      this._dnsStatus = { tone: 'bad', text: this._t('err_generic') };
+    }
+    this._dnsBusy = false;
+    this._renderGeneral();
+  }
+
+  _dnsLabel(value) {
+    return IPTV_PANEL_DNS_NAMES[value] || this._t(`dns_${value}`);
+  }
+
+  // The Network entry's page: the resolver picker, and the address of a custom one
+  _networkHtml() {
+    var esc = iptvPanelEsc;
+    var status = this._dnsStatus;
+    var off = this._dnsBusy || !this._dns ? ' disabled' : '';
+    var chosen = this._dnsDraft ? 'custom' : this._dns?.dns || 'system';
+    var options = IPTV_PANEL_DNS.map((value) => `<option value="${value}"${value === chosen ? ' selected' : ''}>${esc(this._dnsLabel(value))}</option>`);
+    var url = this._dnsDraft ? this._dnsDraft.url : this._dns?.custom_url || '';
+    var custom = `<label class="row"><span class="lbl"><span class="l">${esc(this._t('f_dns_url'))}</span></span>
+          <span class="box text"><input type="url" data-dns="url" value="${esc(url)}" placeholder="https://dns.example.com/dns-query" autocomplete="off" autocapitalize="none" spellcheck="false"${off}></span></label>`;
+    return `<ha-card class="account general" data-id="${IPTV_PANEL_NETWORK}">
+        <div class="acc-head plain">
+          <div class="avatar"><ha-icon icon="mdi:dns"></ha-icon></div>
+          <div class="who"><div class="n">${esc(this._t('network'))}</div><div class="s plain">${esc(this._t('network_hint'))}</div></div>
+          ${status ? `<span class="msg ${status.tone}" role="status">${esc(status.text)}</span>` : ''}
+        </div>
+        <div class="group"><div class="g-box">
+            <label class="row"><span class="lbl"><span class="l">DNS</span></span>
+              <span class="box text"><select data-dns="choice"${off}>${options.join('')}</select></span></label>
+            ${chosen === 'custom' ? custom : ''}
+          </div>
+          <small class="g-hint">${esc(this._t('f_dns_hint'))}</small></div>
+        ${chosen === 'custom' ? `<div class="bar"><button class="act" data-dns="save"${off}>${esc(this._t('save'))}</button></div>` : ''}
+      </ha-card>`;
+  }
+
+  _bindNetwork(el) {
+    var select = el?.querySelector?.('[data-dns="choice"]');
+    if (!select) return;
+    var input = el.querySelector('[data-dns="url"]');
+    var save = () => this._saveDns({ dns: 'custom', custom_url: input.value.trim() });
+    select.addEventListener('change', () => {
+      this._dnsStatus = null;
+      if (select.value !== 'custom') {
+        this._dnsDraft = null;
+        this._saveDns({ dns: select.value });
+        return;
+      }
+      // Saved once its address is given
+      this._dnsDraft = { url: this._dns?.custom_url || '' };
+      this._renderGeneral();
+    });
+    input?.addEventListener('input', () => {
+      this._dnsDraft = { url: input.value };
+    });
+    input?.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') save();
+    });
+    el.querySelector('[data-dns="save"]')?.addEventListener('click', save);
+  }
+
   // Home Assistant creates the panel as soon as its file has run and sets panel, narrow, route and hass right away.
   // In the release, the element is only defined once the page's language file is in (scripts/i18n-split.mjs): the
   // values set before land as plain properties on the not-yet-defined element and hide the setters, so the panel
@@ -628,6 +722,7 @@ export class IptvPanel extends HTMLElement {
 
   async _load() {
     this._loadPanelSettings();
+    this._loadDns();
     try {
       var res = await this._hass.callWS({ type: 'iptv/accounts' });
       this._accounts = res.accounts || [];
@@ -1359,10 +1454,24 @@ export class IptvPanel extends HTMLElement {
       </button>`;
   }
 
+  // The Network entry: its subtitle says which DNS is used
+  _networkItem() {
+    var esc = iptvPanelEsc;
+    var selected = this._selected === IPTV_PANEL_NETWORK;
+    return `<button class="md-item general${selected ? ' active' : ''}" role="option" aria-selected="${selected}" tabindex="${selected ? 0 : -1}"
+        data-select="${IPTV_PANEL_NETWORK}">
+        <span class="md-ico"><ha-icon icon="mdi:dns"></ha-icon></span>
+        <span class="who"><span class="n">${esc(this._t('network'))}</span>
+          <span class="s plain">DNS${this._dns ? ` · ${esc(this._dnsLabel(this._dns.dns))}` : ''}</span></span>
+      </button>`;
+  }
+
   // Another account: its form keeps what was typed (drafts are per account), its password is hidden again
   _select(entryId, open = true) {
     if (this._credEdit && this._credEdit.entry_id !== entryId) this._credEdit = null;
     this._selected = entryId;
+    this._dnsDraft = null;
+    this._dnsStatus = null;
     if (open) this._mdOpen = true;
     this._confirm = null;
     this._renderAccounts();
@@ -1443,23 +1552,24 @@ export class IptvPanel extends HTMLElement {
       box.innerHTML = `<ha-card class="note" aria-busy="true">${iptvPanelEsc(this._t('loading'))}</ha-card>`;
       return;
     }
-    // One page at a time: the Panel entry and the accounts listed, then the selected one's page (the first account by
+    // One page at a time: the Panel and Network entries and the accounts listed, then the selected one's page (the first account by
     // default, the Panel entry while there is none)
-    var ids = [IPTV_PANEL_GENERAL, ...this._accounts.map((a) => a.entry_id)];
-    if (!ids.includes(this._selected)) this._selected = ids[1] || IPTV_PANEL_GENERAL;
+    var ids = [IPTV_PANEL_GENERAL, IPTV_PANEL_NETWORK, ...this._accounts.map((a) => a.entry_id)];
+    if (!ids.includes(this._selected)) this._selected = ids[2] || IPTV_PANEL_GENERAL;
     var general = this._selected === IPTV_PANEL_GENERAL;
-    var acc = general ? null : this._accounts.find((a) => a.entry_id === this._selected);
+    var network = this._selected === IPTV_PANEL_NETWORK;
+    var acc = general || network ? null : this._accounts.find((a) => a.entry_id === this._selected);
     var focus = this._focusOf(box);
     var esc = iptvPanelEsc;
     var none = this._accounts.length ? '' : `<div class="md-none">${esc(this._t('none', { add: this._t('p_add_btn') }))}</div>`;
     box.innerHTML = `<div class="md${this._mdOpen ? ' open' : ''}">
         <ha-card class="md-list" role="listbox" aria-label="${esc(this._t('all_accounts'))}">
-          <div class="md-cap" aria-hidden="true">${esc(this._t('g_general'))}</div>${this._generalItem()}
+          <div class="md-cap" aria-hidden="true">${esc(this._t('g_general'))}</div>${this._generalItem()}${this._networkItem()}
           <div class="md-cap" aria-hidden="true">${esc(this._t('g_accounts'))}</div>${this._accounts.map((a) => this._listItem(a)).join('')}${none}
         </ha-card>
         <div class="md-detail">
           <button class="act quiet md-back" data-back><ha-icon icon="mdi:arrow-left"></ha-icon>${esc(this._t('all_accounts'))}</button>
-          ${general ? this._generalHtml() : this._accountHtml(acc)}
+          ${general ? this._generalHtml() : network ? this._networkHtml() : this._accountHtml(acc)}
         </div>
       </div>`;
     box.querySelectorAll('[data-select]').forEach((item) => {
@@ -1480,6 +1590,7 @@ export class IptvPanel extends HTMLElement {
       box.querySelector(`[data-select="${CSS.escape(this._selected)}"]`)?.focus();
     });
     if (general) this._bindGeneral(box.querySelector('ha-card.general'));
+    else if (network) this._bindNetwork(box.querySelector('ha-card.general'));
     else this._bind(acc, box.querySelector(`ha-card[data-id="${CSS.escape(acc.entry_id)}"]`));
     this._refocus(box, focus);
   }
@@ -1493,7 +1604,7 @@ export class IptvPanel extends HTMLElement {
       return pending && !el ? pending : null;
     }
     var id = el.closest?.('ha-card[data-id]')?.dataset.id;
-    var attr = ['key', 'do', 'copy', 'reveal'].find((a) => el.dataset?.[a] != null);
+    var attr = ['key', 'do', 'copy', 'reveal', 'dns'].find((a) => el.dataset?.[a] != null);
     if (id == null || !attr) return null;
     var focus = { id, attr: `data-${attr}`, value: el.dataset[attr], range: null };
     try {
@@ -1513,7 +1624,7 @@ export class IptvPanel extends HTMLElement {
     if (!el) return;
     if (el.disabled) {
       // Only while the account is busy: a Save left disabled after saving must not grab the focus later
-      if (this._busy[focus.id]) this._pendingFocus = focus;
+      if (this._busy[focus.id] || (this._dnsBusy && focus.id === IPTV_PANEL_NETWORK)) this._pendingFocus = focus;
       return;
     }
     el.focus({ preventScroll: true });

@@ -6,7 +6,19 @@
         "description": "Scegli il tipo di fornitore.",
         "menu_options": {
           "xtream": "Xtream Codes (nome utente / password)",
-          "stalker": "Stalker / Ministra (indirizzo MAC)"
+          "stalker": "Stalker / Ministra (indirizzo MAC)",
+          "dns": "DNS cifrato (fornitore bloccato)"
+        }
+      },
+      "dns": {
+        "title": "DNS cifrato",
+        "description": "Un resolver cifrato trova anche i server bloccati dal DNS della rete. Cambiandolo, tutti gli account vengono ricontrollati.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Indirizzo del resolver"
+        },
+        "data_description": {
+          "custom_url": "Personalizzato (DNS su HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Nessuna lista francese trovata presso questo fornitore (categorie live, VOD o serie): l’account non viene aggiunto.",
       "french_unknown": "Impossibile leggere le categorie di questo fornitore per cercare le liste francesi.",
       "stream_ko": "Lo stream video del canale di prova non viene riprodotto: l’account non viene aggiunto.",
-      "empty_catalogue": "Il fornitore non ha un catalogo di canali / film / serie utilizzabile: l’account non viene aggiunto."
+      "empty_catalogue": "Il fornitore non ha un catalogo di canali / film / serie utilizzabile: l’account non viene aggiunto.",
+      "dns_url": "Inserisci un indirizzo https://"
     },
     "abort": {
       "already_configured": "Questo account è già configurato",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} ancora registrato come voce dashboard del Marketplace",
       "description": "{name} è ancora registrato nel Marketplace come repository **Dashboard**, come prima di diventare un'integrazione. Il Marketplace scarica per esso l'archivio dell'integrazione, quindi installazioni e aggiornamenti falliscono con «{error}». Disinstallarlo e reinstallarlo non basta: la voce resta di tipo Dashboard.\n\n1. In **Impostazioni → Marketplace**, disinstalla la voce {name} di tipo **Dashboard** se è installata.\n2. Apri **Aggiungi da link** e rimuovi {repositories} sotto **Aggiunti da link**.\n3. Aggiungi di nuovo `{url}` con il tipo **Integrazione**, aggiornalo da lì e riavvia.\n\nLe tue dashboard continuano a funzionare: l'integrazione fornisce le stesse schede."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Quello della rete (predefinito)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Personalizzato (DNS su HTTPS)"
+      }
     }
   }
 }

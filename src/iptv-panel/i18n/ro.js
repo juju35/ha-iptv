@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'Bara IPTV rămâne',
   hide_all_hint: 'Filele urcă sus de tot',
   hide_non_admin_hint: 'Administratorii păstrează bara',
+  network: 'Rețea',
+  network_hint: 'Cum sunt găsite serverele furnizorilor',
+  dns_system: 'Cel al rețelei (implicit)',
+  dns_custom: 'Personalizat (DNS prin HTTPS)',
+  f_dns_url: 'Adresa resolverului',
+  f_dns_hint: 'Un resolver criptat găsește și serverele blocate de DNS-ul rețelei. La schimbare, toate conturile sunt verificate din nou.',
+  err_dns_url: 'Introdu o adresă https://',
 };

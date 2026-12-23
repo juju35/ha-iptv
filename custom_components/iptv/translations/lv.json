@@ -6,7 +6,19 @@
         "description": "Izvēlieties pakalpojumu sniedzēja veidu.",
         "menu_options": {
           "xtream": "Xtream Codes (lietotājvārds / parole)",
-          "stalker": "Stalker / Ministra (MAC adrese)"
+          "stalker": "Stalker / Ministra (MAC adrese)",
+          "dns": "Šifrēts DNS (bloķēts pakalpojumu sniedzējs)"
+        }
+      },
+      "dns": {
+        "title": "Šifrēts DNS",
+        "description": "Šifrēts DNS atrod arī serverus, kurus bloķē tīkla DNS. Pēc maiņas visi konti tiek pārbaudīti vēlreiz.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "DNS servera adrese"
+        },
+        "data_description": {
+          "custom_url": "Pielāgots (DNS pār HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Šim pakalpojumu sniedzējam nav atrasts neviens franču saraksts (tiešraides, VOD vai seriālu kategorijas): konts netiek pievienots.",
       "french_unknown": "Neizdevās nolasīt šī pakalpojumu sniedzēja kategorijas, lai pārbaudītu franču sarakstus.",
       "stream_ko": "Testa kanāla video straume netiek atskaņota: konts netiek pievienots.",
-      "empty_catalogue": "Pakalpojumu sniedzējam nav izmantojama kanālu / filmu / seriālu kataloga: konts netiek pievienots."
+      "empty_catalogue": "Pakalpojumu sniedzējam nav izmantojama kanālu / filmu / seriālu kataloga: konts netiek pievienots.",
+      "dns_url": "Ievadiet https:// adresi"
     },
     "abort": {
       "already_configured": "Šis konts jau ir konfigurēts",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} joprojām reģistrēts kā informācijas paneļa ieraksts Marketplace",
       "description": "{name} joprojām ir reģistrēts Marketplace kā **Informācijas paneļa** repozitorijs, kā pirms tas kļuva par integrāciju. Marketplace tam lejupielādē integrācijas arhīvu, tāpēc instalēšana un atjaunināšana neizdodas ar “{error}”. Atinstalēšana un atkārtota instalēšana nepalīdz: ieraksts paliek Informācijas paneļa tipa.\n\n1. Sadaļā **Iestatījumi → Marketplace** atinstalējiet ierakstu {name} ar tipu **Informācijas panelis**, ja tas ir instalēts.\n2. Atveriet **Pievienot no saites** un noņemiet {repositories} sadaļā **Pievienoti no saitēm**.\n3. Vēlreiz pievienojiet `{url}` ar tipu **Integrācija**, atjauniniet to no turienes un restartējiet.\n\nJūsu informācijas paneļi turpina darboties: integrācija nodrošina tās pašas kartītes."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "Tīkla DNS (noklusējums)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Pielāgots (DNS pār HTTPS)"
+      }
     }
   }
 }
