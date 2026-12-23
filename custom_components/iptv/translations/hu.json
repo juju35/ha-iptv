@@ -19,7 +19,7 @@
           "notify_service": "Kapcsolati adatok küldése ide"
         },
         "data_description": {
-          "url": "A porttal együtt, pl. http://server:8080",
+          "url": "A porttal együtt, pl. http://server:8080. A http:// használatakor a belépési adatok titkosítatlanul utaznak: használjon https://-t, ha a szolgáltató kínálja.",
           "notify_service": "Opcionális: értesítési szolgáltatás (pl. notify.mobile_app_phone), amely a fiók hozzáadása után megkapja a szervert, a felhasználónevet (vagy MAC-címet) és a lejáratot, a jelszót soha"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Kapcsolati adatok küldése ide"
         },
         "data_description": {
-          "url": "A porttal együtt, pl. http://portal:80",
+          "url": "A porttal együtt, pl. http://portal:80. A http:// használatakor a belépési adatok titkosítatlanul utaznak: használjon https://-t, ha a szolgáltató kínálja.",
           "mac": "Formátum: AA:BB:CC:DD:EE:FF",
           "notify_service": "Opcionális: értesítési szolgáltatás (pl. notify.mobile_app_phone), amely a fiók hozzáadása után megkapja a szervert, a felhasználónevet (vagy MAC-címet) és a lejáratot, a jelszót soha"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC-cím"
         },
         "data_description": {
-          "url": "A porttal együtt, pl. http://server:8080",
+          "url": "A porttal együtt, pl. http://server:8080. A http:// használatakor a belépési adatok titkosítatlanul utaznak: használjon https://-t, ha a szolgáltató kínálja.",
           "mac": "Formátum: AA:BB:CC:DD:EE:FF",
           "password": "Hagyd üresen a jelenlegi jelszó megtartásához"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC-cím"
         },
         "data_description": {
-          "url": "A porttal együtt, pl. http://server:8080",
+          "url": "A porttal együtt, pl. http://server:8080. A http:// használatakor a belépési adatok titkosítatlanul utaznak: használjon https://-t, ha a szolgáltató kínálja.",
           "mac": "Formátum: AA:BB:CC:DD:EE:FF",
           "password": "Hagyd üresen a jelenlegi jelszó megtartásához"
         },

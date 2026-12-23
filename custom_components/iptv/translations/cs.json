@@ -19,7 +19,7 @@
           "notify_service": "Odeslat údaje o připojení do"
         },
         "data_description": {
-          "url": "Včetně portu, např. http://server:8080",
+          "url": "Včetně portu, např. http://server:8080. S http:// se přihlašovací údaje přenášejí nešifrovaně: použijte https://, pokud ho váš poskytovatel nabízí.",
           "notify_service": "Volitelné: služba oznámení (např. notify.mobile_app_phone), která po přidání účtu obdrží server, uživatelské jméno (nebo MAC adresu) a datum vypršení, nikdy heslo"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Odeslat údaje o připojení do"
         },
         "data_description": {
-          "url": "Včetně portu, např. http://portal:80",
+          "url": "Včetně portu, např. http://portal:80. S http:// se přihlašovací údaje přenášejí nešifrovaně: použijte https://, pokud ho váš poskytovatel nabízí.",
           "mac": "Formát AA:BB:CC:DD:EE:FF",
           "notify_service": "Volitelné: služba oznámení (např. notify.mobile_app_phone), která po přidání účtu obdrží server, uživatelské jméno (nebo MAC adresu) a datum vypršení, nikdy heslo"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC adresa"
         },
         "data_description": {
-          "url": "Včetně portu, např. http://server:8080",
+          "url": "Včetně portu, např. http://server:8080. S http:// se přihlašovací údaje přenášejí nešifrovaně: použijte https://, pokud ho váš poskytovatel nabízí.",
           "mac": "Formát AA:BB:CC:DD:EE:FF",
           "password": "Chcete-li zachovat současné heslo, nechte prázdné"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC adresa"
         },
         "data_description": {
-          "url": "Včetně portu, např. http://server:8080",
+          "url": "Včetně portu, např. http://server:8080. S http:// se přihlašovací údaje přenášejí nešifrovaně: použijte https://, pokud ho váš poskytovatel nabízí.",
           "mac": "Formát AA:BB:CC:DD:EE:FF",
           "password": "Chcete-li zachovat současné heslo, nechte prázdné"
         },

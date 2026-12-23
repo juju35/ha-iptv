@@ -19,7 +19,7 @@
           "notify_service": "Trimite datele de conectare către"
         },
         "data_description": {
-          "url": "Inclusiv portul, de ex. http://server:8080",
+          "url": "Inclusiv portul, de ex. http://server:8080. Cu http://, datele de autentificare circulă necriptat: folosiți https:// dacă furnizorul îl oferă.",
           "notify_service": "Opțional: serviciu de notificare (de ex. notify.mobile_app_phone) care primește serverul, numele de utilizator (sau adresa MAC) și data expirării, niciodată parola, după adăugarea contului"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Trimite datele de conectare către"
         },
         "data_description": {
-          "url": "Inclusiv portul, de ex. http://portal:80",
+          "url": "Inclusiv portul, de ex. http://portal:80. Cu http://, datele de autentificare circulă necriptat: folosiți https:// dacă furnizorul îl oferă.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "notify_service": "Opțional: serviciu de notificare (de ex. notify.mobile_app_phone) care primește serverul, numele de utilizator (sau adresa MAC) și data expirării, niciodată parola, după adăugarea contului"
         }
@@ -46,7 +46,7 @@
           "mac": "Adresă MAC"
         },
         "data_description": {
-          "url": "Inclusiv portul, de ex. http://server:8080",
+          "url": "Inclusiv portul, de ex. http://server:8080. Cu http://, datele de autentificare circulă necriptat: folosiți https:// dacă furnizorul îl oferă.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Lasă gol pentru a păstra parola actuală"
         }
@@ -60,7 +60,7 @@
           "mac": "Adresă MAC"
         },
         "data_description": {
-          "url": "Inclusiv portul, de ex. http://server:8080",
+          "url": "Inclusiv portul, de ex. http://server:8080. Cu http://, datele de autentificare circulă necriptat: folosiți https:// dacă furnizorul îl oferă.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Lasă gol pentru a păstra parola actuală"
         },

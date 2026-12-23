@@ -19,7 +19,7 @@
           "notify_service": "Enviar os dados de ligação para"
         },
         "data_description": {
-          "url": "Incluindo a porta, p. ex. http://server:8080",
+          "url": "Incluindo a porta, p. ex. http://server:8080. Com http://, as suas credenciais circulam sem encriptação: use https:// se o seu fornecedor o disponibilizar.",
           "notify_service": "Opcional: serviço de notificação (p. ex. notify.mobile_app_phone) que recebe o servidor, o nome de utilizador (ou o endereço MAC) e a expiração, nunca a palavra-passe depois de a conta ser adicionada"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Enviar os dados de ligação para"
         },
         "data_description": {
-          "url": "Incluindo a porta, p. ex. http://portal:80",
+          "url": "Incluindo a porta, p. ex. http://portal:80. Com http://, as suas credenciais circulam sem encriptação: use https:// se o seu fornecedor o disponibilizar.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "notify_service": "Opcional: serviço de notificação (p. ex. notify.mobile_app_phone) que recebe o servidor, o nome de utilizador (ou o endereço MAC) e a expiração, nunca a palavra-passe depois de a conta ser adicionada"
         }
@@ -46,7 +46,7 @@
           "mac": "Endereço MAC"
         },
         "data_description": {
-          "url": "Incluindo a porta, p. ex. http://server:8080",
+          "url": "Incluindo a porta, p. ex. http://server:8080. Com http://, as suas credenciais circulam sem encriptação: use https:// se o seu fornecedor o disponibilizar.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "password": "Deixe em branco para manter a palavra-passe atual"
         }
@@ -60,7 +60,7 @@
           "mac": "Endereço MAC"
         },
         "data_description": {
-          "url": "Incluindo a porta, p. ex. http://server:8080",
+          "url": "Incluindo a porta, p. ex. http://server:8080. Com http://, as suas credenciais circulam sem encriptação: use https:// se o seu fornecedor o disponibilizar.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "password": "Deixe em branco para manter a palavra-passe atual"
         },

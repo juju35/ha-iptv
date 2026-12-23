@@ -19,7 +19,7 @@
           "notify_service": "Wyślij dane połączenia do"
         },
         "data_description": {
-          "url": "Razem z portem, np. http://server:8080",
+          "url": "Razem z portem, np. http://server:8080. Przy http:// dane logowania są przesyłane bez szyfrowania: użyj https://, jeśli dostawca to oferuje.",
           "notify_service": "Opcjonalnie: usługa powiadomień (np. notify.mobile_app_phone), która otrzymuje serwer, nazwę użytkownika (lub adres MAC) i datę wygaśnięcia, nigdy hasła po dodaniu konta"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Wyślij dane połączenia do"
         },
         "data_description": {
-          "url": "Razem z portem, np. http://portal:80",
+          "url": "Razem z portem, np. http://portal:80. Przy http:// dane logowania są przesyłane bez szyfrowania: użyj https://, jeśli dostawca to oferuje.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "notify_service": "Opcjonalnie: usługa powiadomień (np. notify.mobile_app_phone), która otrzymuje serwer, nazwę użytkownika (lub adres MAC) i datę wygaśnięcia, nigdy hasła po dodaniu konta"
         }
@@ -46,7 +46,7 @@
           "mac": "Adres MAC"
         },
         "data_description": {
-          "url": "Razem z portem, np. http://server:8080",
+          "url": "Razem z portem, np. http://server:8080. Przy http:// dane logowania są przesyłane bez szyfrowania: użyj https://, jeśli dostawca to oferuje.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Pozostaw puste, aby zachować obecne hasło"
         }
@@ -60,7 +60,7 @@
           "mac": "Adres MAC"
         },
         "data_description": {
-          "url": "Razem z portem, np. http://server:8080",
+          "url": "Razem z portem, np. http://server:8080. Przy http:// dane logowania są przesyłane bez szyfrowania: użyj https://, jeśli dostawca to oferuje.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Pozostaw puste, aby zachować obecne hasło"
         },

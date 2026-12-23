@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- The forms say that a server in `http://` receives the credentials unencrypted.
+
 ## 3.41.0 - 2026-12-22
 
 ### Features

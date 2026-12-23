@@ -19,7 +19,7 @@
           "notify_service": "Skicka anslutningsuppgifterna till"
         },
         "data_description": {
-          "url": "Inklusive porten, t.ex. http://server:8080",
+          "url": "Inklusive porten, t.ex. http://server:8080. Med http:// skickas dina inloggningsuppgifter okrypterat: använd https:// om din leverantör erbjuder det.",
           "notify_service": "Valfritt: aviseringstjänst (t.ex. notify.mobile_app_phone) som får servern, användarnamnet (eller MAC-adressen) och utgångsdatumet, aldrig lösenordet, när kontot har lagts till"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Skicka anslutningsuppgifterna till"
         },
         "data_description": {
-          "url": "Inklusive porten, t.ex. http://portal:80",
+          "url": "Inklusive porten, t.ex. http://portal:80. Med http:// skickas dina inloggningsuppgifter okrypterat: använd https:// om din leverantör erbjuder det.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "notify_service": "Valfritt: aviseringstjänst (t.ex. notify.mobile_app_phone) som får servern, användarnamnet (eller MAC-adressen) och utgångsdatumet, aldrig lösenordet, när kontot har lagts till"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC-adress"
         },
         "data_description": {
-          "url": "Inklusive porten, t.ex. http://server:8080",
+          "url": "Inklusive porten, t.ex. http://server:8080. Med http:// skickas dina inloggningsuppgifter okrypterat: använd https:// om din leverantör erbjuder det.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Lämna tomt för att behålla det nuvarande lösenordet"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC-adress"
         },
         "data_description": {
-          "url": "Inklusive porten, t.ex. http://server:8080",
+          "url": "Inklusive porten, t.ex. http://server:8080. Med http:// skickas dina inloggningsuppgifter okrypterat: använd https:// om din leverantör erbjuder det.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Lämna tomt för att behålla det nuvarande lösenordet"
         },

@@ -19,7 +19,7 @@
           "notify_service": "Envoyer les infos de connexion à"
         },
         "data_description": {
-          "url": "Port compris, ex : http://serveur:8080",
+          "url": "Port compris, ex : http://serveur:8080. En http://, vos identifiants circulent en clair : utilisez https:// si votre fournisseur le propose.",
           "notify_service": "Facultatif : service de notification (ex. notify.mobile_app_telephone) qui reçoit le serveur, l’identifiant (ou l’adresse MAC) et l’expiration, jamais le mot de passe une fois le compte ajouté"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Envoyer les infos de connexion à"
         },
         "data_description": {
-          "url": "Port compris, ex : http://portail:80",
+          "url": "Port compris, ex : http://portail:80. En http://, vos identifiants circulent en clair : utilisez https:// si votre fournisseur le propose.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "notify_service": "Facultatif : service de notification (ex. notify.mobile_app_telephone) qui reçoit le serveur, l’identifiant (ou l’adresse MAC) et l’expiration, jamais le mot de passe une fois le compte ajouté"
         }
@@ -46,7 +46,7 @@
           "mac": "Adresse MAC"
         },
         "data_description": {
-          "url": "Port compris, ex : http://serveur:8080",
+          "url": "Port compris, ex : http://serveur:8080. En http://, vos identifiants circulent en clair : utilisez https:// si votre fournisseur le propose.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Laisser vide pour garder le mot de passe actuel"
         }
@@ -60,7 +60,7 @@
           "mac": "Adresse MAC"
         },
         "data_description": {
-          "url": "Port compris, ex : http://serveur:8080",
+          "url": "Port compris, ex : http://serveur:8080. En http://, vos identifiants circulent en clair : utilisez https:// si votre fournisseur le propose.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Laisser vide pour garder le mot de passe actuel"
         },

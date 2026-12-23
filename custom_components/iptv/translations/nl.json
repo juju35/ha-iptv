@@ -19,7 +19,7 @@
           "notify_service": "Verbindingsgegevens sturen naar"
         },
         "data_description": {
-          "url": "Inclusief de poort, bijv. http://server:8080",
+          "url": "Inclusief de poort, bijv. http://server:8080. Met http:// worden je inloggegevens onversleuteld verzonden: gebruik https:// als je aanbieder dat ondersteunt.",
           "notify_service": "Optioneel: notificatiedienst (bijv. notify.mobile_app_phone) die de server, de gebruikersnaam (of het MAC-adres) en de vervaldatum ontvangt, nooit het wachtwoord zodra het account is toegevoegd"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Verbindingsgegevens sturen naar"
         },
         "data_description": {
-          "url": "Inclusief de poort, bijv. http://portal:80",
+          "url": "Inclusief de poort, bijv. http://portal:80. Met http:// worden je inloggegevens onversleuteld verzonden: gebruik https:// als je aanbieder dat ondersteunt.",
           "mac": "Formaat AA:BB:CC:DD:EE:FF",
           "notify_service": "Optioneel: notificatiedienst (bijv. notify.mobile_app_phone) die de server, de gebruikersnaam (of het MAC-adres) en de vervaldatum ontvangt, nooit het wachtwoord zodra het account is toegevoegd"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC-adres"
         },
         "data_description": {
-          "url": "Inclusief de poort, bijv. http://server:8080",
+          "url": "Inclusief de poort, bijv. http://server:8080. Met http:// worden je inloggegevens onversleuteld verzonden: gebruik https:// als je aanbieder dat ondersteunt.",
           "mac": "Formaat AA:BB:CC:DD:EE:FF",
           "password": "Leeg laten om het huidige wachtwoord te behouden"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC-adres"
         },
         "data_description": {
-          "url": "Inclusief de poort, bijv. http://server:8080",
+          "url": "Inclusief de poort, bijv. http://server:8080. Met http:// worden je inloggegevens onversleuteld verzonden: gebruik https:// als je aanbieder dat ondersteunt.",
           "mac": "Formaat AA:BB:CC:DD:EE:FF",
           "password": "Leeg laten om het huidige wachtwoord te behouden"
         },
