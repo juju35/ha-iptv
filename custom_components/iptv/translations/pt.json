@@ -6,7 +6,19 @@
         "description": "Escolha o tipo de fornecedor.",
         "menu_options": {
           "xtream": "Xtream Codes (nome de utilizador / palavra-passe)",
-          "stalker": "Stalker / Ministra (endereço MAC)"
+          "stalker": "Stalker / Ministra (endereço MAC)",
+          "dns": "DNS cifrado (fornecedor bloqueado)"
+        }
+      },
+      "dns": {
+        "title": "DNS cifrado",
+        "description": "Um resolvedor cifrado também encontra os servidores que o DNS da rede bloqueia. Ao alterá-lo, todas as contas são verificadas de novo.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Endereço do resolvedor"
+        },
+        "data_description": {
+          "custom_url": "Personalizado (DNS sobre HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Nenhuma lista francesa encontrada neste fornecedor (categorias em direto, VOD ou séries): a conta não é adicionada.",
       "french_unknown": "Não foi possível ler as categorias deste fornecedor para procurar listas francesas.",
       "stream_ko": "O stream de vídeo do canal de teste não é reproduzido: a conta não é adicionada.",
-      "empty_catalogue": "O fornecedor não tem um catálogo de canais / filmes / séries utilizável: a conta não é adicionada."
+      "empty_catalogue": "O fornecedor não tem um catálogo de canais / filmes / séries utilizável: a conta não é adicionada.",
+      "dns_url": "Introduza um endereço https://"
     },
     "abort": {
       "already_configured": "Esta conta já está configurada",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} ainda registado como entrada de painel no Marketplace",
       "description": "O {name} continua registado no Marketplace como repositório de **Painel**, como antes de se tornar uma integração. O Marketplace transfere para ele o arquivo da integração, por isso as instalações e atualizações falham com «{error}». Desinstalar e voltar a instalar não resolve: a entrada continua a ser de Painel.\n\n1. Em **Definições → Marketplace**, desinstale a entrada {name} do tipo **Painel** se estiver instalada.\n2. Abra **Adicionar a partir de ligação** e remova {repositories} em **Adicionados a partir de ligações**.\n3. Adicione de novo `{url}` com o tipo **Integração**, atualize-o a partir daí e reinicie.\n\nOs seus painéis continuam a funcionar: a integração fornece os mesmos cartões."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "O da rede (predefinição)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Personalizado (DNS sobre HTTPS)"
+      }
     }
   }
 }

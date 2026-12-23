@@ -845,3 +845,37 @@ test('redesign: the Settings list starts with the Panel entry, which says who th
   assert.match(page, /value="non_admin" data-general="hide_toolbar" checked/);
   assert.match(page, /Administrators keep the bar/);
 });
+
+test('network: the Settings list offers the DNS picker; a choice is saved at once, a custom one with its address', async () => {
+  const panel = new IptvPanel();
+  const calls = [];
+  let answer = { dns: 'system', custom_url: '' };
+  panel._hass = {
+    language: 'en',
+    callWS: async (msg) => {
+      calls.push(JSON.parse(JSON.stringify(msg)));
+      return answer;
+    },
+  };
+  await panel._loadDns();
+  assert.match(panel._networkItem(), /data-select="__network__"[\s\S]*DNS · Network&#39;s \(default\)|DNS · Network's \(default\)/);
+  const page = panel._networkHtml();
+  assert.match(page, /<select data-dns="choice">/);
+  assert.match(page, /value="system" selected/);
+  assert.equal(page.match(/<option /g).length, 5);
+  assert.doesNotMatch(page, /data-dns="url"/, 'the address only for a custom resolver');
+
+  answer = { ok: true, settings: { dns: 'quad9', custom_url: '' } };
+  await panel._saveDns({ dns: 'quad9' });
+  assert.deepEqual(calls.at(-1), { type: 'iptv/update_dns_settings', dns: 'quad9' });
+  assert.match(panel._networkItem(), /Quad9 \(9\.9\.9\.9\)/);
+  assert.equal(panel._dnsStatus.tone, 'good');
+
+  panel._dnsDraft = { url: 'http://"x' };
+  assert.match(panel._networkHtml(), /value="custom" selected[\s\S]*data-dns="url" value="http:\/\/&quot;x"[\s\S]*data-dns="save"/);
+  answer = { ok: false, error: 'dns_url' };
+  await panel._saveDns({ dns: 'custom', custom_url: 'http://"x' });
+  assert.equal(panel._dnsStatus.text, 'Enter an https:// address');
+  assert.equal(panel._dnsDraft.url, 'http://"x', 'what was typed stays');
+  assert.equal(panel._dns.dns, 'quad9');
+});

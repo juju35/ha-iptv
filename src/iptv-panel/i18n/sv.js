@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'IPTV-raden ligger kvar',
   hide_all_hint: 'Flikarna flyttas högst upp',
   hide_non_admin_hint: 'Administratörer behåller raden',
+  network: 'Nätverk',
+  network_hint: 'Hur leverantörernas servrar hittas',
+  dns_system: 'Nätverkets (standard)',
+  dns_custom: 'Anpassad (DNS över HTTPS)',
+  f_dns_url: 'Resolverns adress',
+  f_dns_hint: 'En krypterad resolver hittar även servrar som nätverkets DNS blockerar. Vid ändring kontrolleras alla konton igen.',
+  err_dns_url: 'Ange en https://-adress',
 };

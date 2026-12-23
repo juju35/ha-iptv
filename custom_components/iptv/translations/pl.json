@@ -6,7 +6,19 @@
         "description": "Wybierz typ dostawcy.",
         "menu_options": {
           "xtream": "Xtream Codes (nazwa użytkownika / hasło)",
-          "stalker": "Stalker / Ministra (adres MAC)"
+          "stalker": "Stalker / Ministra (adres MAC)",
+          "dns": "Szyfrowany DNS (zablokowany dostawca)"
+        }
+      },
+      "dns": {
+        "title": "Szyfrowany DNS",
+        "description": "Szyfrowany resolver znajduje też serwery blokowane przez DNS sieci. Zmiana powoduje ponowne sprawdzenie wszystkich kont.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Adres resolvera"
+        },
+        "data_description": {
+          "custom_url": "Własny (DNS przez HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Nie znaleziono francuskiej listy u tego dostawcy (kategorie na żywo, VOD lub seriale): konto nie zostanie dodane.",
       "french_unknown": "Nie udało się odczytać kategorii tego dostawcy, aby sprawdzić francuskie listy.",
       "stream_ko": "Strumień wideo kanału testowego nie odtwarza się: konto nie zostanie dodane.",
-      "empty_catalogue": "Dostawca nie ma użytecznego katalogu kanałów / filmów / seriali: konto nie zostanie dodane."
+      "empty_catalogue": "Dostawca nie ma użytecznego katalogu kanałów / filmów / seriali: konto nie zostanie dodane.",
+      "dns_url": "Podaj adres https://"
     },
     "abort": {
       "already_configured": "To konto jest już skonfigurowane",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} nadal zarejestrowany jako wpis dashboardu w Marketplace",
       "description": "{name} jest nadal zarejestrowany w Marketplace jako repozytorium typu **Dashboard**, jak przed przejściem na integrację. Marketplace pobiera dla niego archiwum integracji, więc instalacje i aktualizacje kończą się błędem „{error}”. Odinstalowanie i ponowna instalacja nie pomagają: wpis pozostaje typu Dashboard.\n\n1. W **Ustawienia → Marketplace** odinstaluj wpis {name} typu **Dashboard**, jeśli jest zainstalowany.\n2. Otwórz **Dodaj z linku** i usuń {repositories} w sekcji **Dodane z linków**.\n3. Dodaj ponownie `{url}` z typem **Integracja**, zaktualizuj go stamtąd i uruchom ponownie.\n\nTwoje dashboardy nadal działają: integracja udostępnia te same karty."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "DNS sieci (domyślny)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Własny (DNS przez HTTPS)"
+      }
     }
   }
 }

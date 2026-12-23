@@ -9,7 +9,6 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PASSWORD, CONF_URL, CONF_USERNAME
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import IptvError, StalkerClient, XtreamClient
@@ -22,6 +21,7 @@ from .const import (
     MIN_SCAN_INTERVAL,
     PROVIDER_STALKER,
 )
+from .dns import iptv_session
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -46,7 +46,7 @@ class IptvCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             name=DOMAIN,
             update_interval=timedelta(minutes=minutes),
         )
-        session = async_get_clientsession(hass)
+        session = iptv_session(hass)
         if entry.data.get(CONF_PROVIDER) == PROVIDER_STALKER:
             self.client = StalkerClient(session, entry.data[CONF_URL], entry.data[CONF_MAC], tz=hass.config.time_zone)
         else:

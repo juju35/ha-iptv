@@ -6,7 +6,19 @@
         "description": "Vyberte typ poskytovatele.",
         "menu_options": {
           "xtream": "Xtream Codes (uživatelské jméno / heslo)",
-          "stalker": "Stalker / Ministra (MAC adresa)"
+          "stalker": "Stalker / Ministra (MAC adresa)",
+          "dns": "Šifrované DNS (blokovaný poskytovatel)"
+        }
+      },
+      "dns": {
+        "title": "Šifrované DNS",
+        "description": "Šifrovaný resolver najde i servery, které blokuje DNS sítě. Po změně se všechny účty zkontrolují znovu.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Adresa resolveru"
+        },
+        "data_description": {
+          "custom_url": "Vlastní (DNS přes HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "U tohoto poskytovatele nebyl nalezen žádný francouzský seznam (kategorie živého vysílání, VOD nebo seriálů): účet nebude přidán.",
       "french_unknown": "Kategorie tohoto poskytovatele se nepodařilo načíst pro kontrolu francouzských seznamů.",
       "stream_ko": "Videostream testovacího kanálu se nepřehrává: účet nebude přidán.",
-      "empty_catalogue": "Poskytovatel nemá použitelný katalog kanálů / filmů / seriálů: účet nebude přidán."
+      "empty_catalogue": "Poskytovatel nemá použitelný katalog kanálů / filmů / seriálů: účet nebude přidán.",
+      "dns_url": "Zadejte adresu https://"
     },
     "abort": {
       "already_configured": "Tento účet je již nastaven",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} je stále registrován jako záznam dashboardu v Marketplace",
       "description": "{name} je v Marketplace stále registrován jako repozitář typu **Dashboard**, jako předtím, než se stal integrací. Marketplace pro něj stahuje archiv integrace, takže instalace a aktualizace selhávají s chybou „{error}“. Odinstalace a nová instalace nepomohou: záznam zůstává typu Dashboard.\n\n1. V **Nastavení → Marketplace** odinstalujte záznam {name} typu **Dashboard**, pokud je nainstalován.\n2. Otevřete **Přidat z odkazu** a odeberte {repositories} v části **Přidáno z odkazů**.\n3. Znovu přidejte `{url}` s typem **Integrace**, aktualizujte jej odtud a restartujte.\n\nVaše dashboardy fungují dál: integrace poskytuje stejné karty."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "DNS sítě (výchozí)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Vlastní (DNS přes HTTPS)"
+      }
     }
   }
 }

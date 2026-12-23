@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'IPTV josla paliek',
   hide_all_hint: 'Cilnes pārvietojas pašā augšā',
   hide_non_admin_hint: 'Administratori saglabā joslu',
+  network: 'Tīkls',
+  network_hint: 'Kā tiek atrasti pakalpojumu sniedzēju serveri',
+  dns_system: 'Tīkla DNS (noklusējums)',
+  dns_custom: 'Pielāgots (DNS pār HTTPS)',
+  f_dns_url: 'DNS servera adrese',
+  f_dns_hint: 'Šifrēts DNS atrod arī serverus, kurus bloķē tīkla DNS. Pēc maiņas visi konti tiek pārbaudīti vēlreiz.',
+  err_dns_url: 'Ievadiet https:// adresi',
 };

@@ -6,7 +6,19 @@
         "description": "Izaberite tip provajdera.",
         "menu_options": {
           "xtream": "Xtream Codes (korisničko ime / lozinka)",
-          "stalker": "Stalker / Ministra (MAC adresa)"
+          "stalker": "Stalker / Ministra (MAC adresa)",
+          "dns": "Šifrovani DNS (blokiran provajder)"
+        }
+      },
+      "dns": {
+        "title": "Šifrovani DNS",
+        "description": "Šifrovani DNS pronalazi i servere koje DNS mreže blokira. Posle promene svi nalozi se ponovo proveravaju.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Adresa DNS servera"
+        },
+        "data_description": {
+          "custom_url": "Prilagođen (DNS preko HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Kod ovog provajdera nije pronađena nijedna francuska lista (kategorije uživo, VOD ili serije): nalog nije dodat.",
       "french_unknown": "Nije moguće pročitati kategorije ovog provajdera radi provere francuskih lista.",
       "stream_ko": "Video strim test kanala se ne reprodukuje: nalog nije dodat.",
-      "empty_catalogue": "Provajder nema upotrebljiv katalog kanala / filmova / serija: nalog nije dodat."
+      "empty_catalogue": "Provajder nema upotrebljiv katalog kanala / filmova / serija: nalog nije dodat.",
+      "dns_url": "Unesite adresu https://"
     },
     "abort": {
       "already_configured": "Ovaj nalog je već konfigurisan",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} je i dalje registrovan kao unos kontrolne table u Marketplejsu",
       "description": "{name} je i dalje registrovan u Marketplejsu kao repozitorijum **Kontrolne table**, kao pre nego što je postao integracija. Marketplejs za njega preuzima arhivu integracije, pa instalacije i ažuriranja ne uspevaju uz „{error}”. Deinstalacija i ponovna instalacija ne pomažu: unos ostaje tipa Kontrolna tabla.\n\n1. U **Podešavanja → Marketplejs** deinstalirajte unos {name} tipa **Kontrolna tabla** ako je instaliran.\n2. Otvorite **Dodaj sa linka** i uklonite {repositories} pod **Dodato sa linkova**.\n3. Ponovo dodajte `{url}` sa tipom **Integracija**, ažurirajte ga odatle, pa ponovo pokrenite.\n\nVaše kontrolne table i dalje rade: integracija pruža iste kartice."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "DNS mreže (podrazumevano)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Prilagođen (DNS preko HTTPS)"
+      }
     }
   }
 }

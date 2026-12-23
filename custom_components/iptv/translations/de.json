@@ -6,7 +6,19 @@
         "description": "Wähle den Anbietertyp.",
         "menu_options": {
           "xtream": "Xtream Codes (Benutzername / Passwort)",
-          "stalker": "Stalker / Ministra (MAC-Adresse)"
+          "stalker": "Stalker / Ministra (MAC-Adresse)",
+          "dns": "Verschlüsseltes DNS (gesperrter Anbieter)"
+        }
+      },
+      "dns": {
+        "title": "Verschlüsseltes DNS",
+        "description": "Ein verschlüsselter Resolver findet auch Server, die das DNS des Netzwerks sperrt. Eine Änderung prüft alle Konten erneut.",
+        "data": {
+          "dns": "DNS",
+          "custom_url": "Adresse des Resolvers"
+        },
+        "data_description": {
+          "custom_url": "Benutzerdefiniert (DNS über HTTPS): {example}"
         }
       },
       "xtream": {
@@ -75,7 +87,8 @@
       "no_french_lists": "Keine französische Liste bei diesem Anbieter gefunden (Live-, VOD- oder Serien-Kategorien): Das Konto wird nicht hinzugefügt.",
       "french_unknown": "Die Kategorien dieses Anbieters konnten nicht gelesen werden, um nach französischen Listen zu suchen.",
       "stream_ko": "Der Videostream des Testsenders wird nicht abgespielt: Das Konto wird nicht hinzugefügt.",
-      "empty_catalogue": "Der Anbieter hat keinen nutzbaren Sender-, Film- oder Serienkatalog: Das Konto wird nicht hinzugefügt."
+      "empty_catalogue": "Der Anbieter hat keinen nutzbaren Sender-, Film- oder Serienkatalog: Das Konto wird nicht hinzugefügt.",
+      "dns_url": "Gib eine https://-Adresse ein"
     },
     "abort": {
       "already_configured": "Dieses Konto ist bereits eingerichtet",
@@ -255,6 +268,17 @@
     "legacy_dashboard_install": {
       "title": "{name} noch als Dashboard-Eintrag im Marketplace registriert",
       "description": "{name} ist im Marketplace noch als **Dashboard**-Repository registriert, wie vor dem Wechsel zur Integration. Der Marketplace lädt dafür das Archiv der Integration herunter, daher schlagen Installationen und Updates mit „{error}“ fehl. Deinstallieren und erneut installieren hilft nicht: Der Eintrag bleibt ein Dashboard-Eintrag.\n\n1. Deinstalliere unter **Einstellungen → Marketplace** den Eintrag {name} vom Typ **Dashboard**, falls er installiert ist.\n2. Öffne **Über Link hinzufügen** und entferne {repositories} unter **Über Links hinzugefügt**.\n3. Füge `{url}` erneut mit dem Typ **Integration** hinzu, aktualisiere es dort und starte danach neu.\n\nDeine Dashboards funktionieren weiter: Die Integration stellt dieselben Karten bereit."
+    }
+  },
+  "selector": {
+    "dns": {
+      "options": {
+        "system": "DNS des Netzwerks (Standard)",
+        "cloudflare": "Cloudflare (1.1.1.1)",
+        "quad9": "Quad9 (9.9.9.9)",
+        "google": "Google (8.8.8.8)",
+        "custom": "Benutzerdefiniert (DNS über HTTPS)"
+      }
     }
   }
 }

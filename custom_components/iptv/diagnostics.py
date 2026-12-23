@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 
 from .const import CONF_MAC, CONF_NOTIFY_SERVICE
 from .coordinator import IptvConfigEntry
+from .dns import async_dns_manager
 
 # The title and unique id are the server name / URL with the login: redacted as well.
 TO_REDACT = {
@@ -39,6 +40,8 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: IptvCon
             },
             TO_REDACT,
         ),
+        # The choice only: a custom URL can carry a personal identifier
+        "dns": (await async_dns_manager(hass)).choice,
     }
     coordinator = getattr(entry, "runtime_data", None)
     if coordinator is None:  # account not loaded (setup failed)

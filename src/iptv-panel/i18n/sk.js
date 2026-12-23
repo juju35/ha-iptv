@@ -145,4 +145,11 @@ export default {
   hide_off_hint: 'Panel IPTV zostáva',
   hide_all_hint: 'Karty sa presunú úplne hore',
   hide_non_admin_hint: 'Správcovia si panel ponechajú',
+  network: 'Sieť',
+  network_hint: 'Ako sa hľadajú servery poskytovateľov',
+  dns_system: 'DNS siete (predvolené)',
+  dns_custom: 'Vlastný (DNS cez HTTPS)',
+  f_dns_url: 'Adresa resolvera',
+  f_dns_hint: 'Šifrovaný resolver nájde aj servery, ktoré blokuje DNS siete. Po zmene sa všetky účty skontrolujú znova.',
+  err_dns_url: 'Zadajte adresu https://',
 };
