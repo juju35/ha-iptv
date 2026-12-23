@@ -19,7 +19,7 @@
           "notify_service": "Pošlji podatke za povezavo na"
         },
         "data_description": {
-          "url": "Vključno z vrati, npr. http://server:8080",
+          "url": "Vključno z vrati, npr. http://server:8080. Pri http:// se podatki za prijavo prenašajo nešifrirano: uporabite https://, če ga vaš ponudnik omogoča.",
           "notify_service": "Neobvezno: storitev obvestil (npr. notify.mobile_app_phone), ki po dodajanju računa prejme strežnik, uporabniško ime (ali naslov MAC) in datum poteka, nikoli pa gesla"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Pošlji podatke za povezavo na"
         },
         "data_description": {
-          "url": "Vključno z vrati, npr. http://portal:80",
+          "url": "Vključno z vrati, npr. http://portal:80. Pri http:// se podatki za prijavo prenašajo nešifrirano: uporabite https://, če ga vaš ponudnik omogoča.",
           "mac": "Oblika AA:BB:CC:DD:EE:FF",
           "notify_service": "Neobvezno: storitev obvestil (npr. notify.mobile_app_phone), ki po dodajanju računa prejme strežnik, uporabniško ime (ali naslov MAC) in datum poteka, nikoli pa gesla"
         }
@@ -46,7 +46,7 @@
           "mac": "Naslov MAC"
         },
         "data_description": {
-          "url": "Vključno z vrati, npr. http://server:8080",
+          "url": "Vključno z vrati, npr. http://server:8080. Pri http:// se podatki za prijavo prenašajo nešifrirano: uporabite https://, če ga vaš ponudnik omogoča.",
           "mac": "Oblika AA:BB:CC:DD:EE:FF",
           "password": "Pustite prazno, da ohranite trenutno geslo"
         }
@@ -60,7 +60,7 @@
           "mac": "Naslov MAC"
         },
         "data_description": {
-          "url": "Vključno z vrati, npr. http://server:8080",
+          "url": "Vključno z vrati, npr. http://server:8080. Pri http:// se podatki za prijavo prenašajo nešifrirano: uporabite https://, če ga vaš ponudnik omogoča.",
           "mac": "Oblika AA:BB:CC:DD:EE:FF",
           "password": "Pustite prazno, da ohranite trenutno geslo"
         },

@@ -19,7 +19,7 @@
           "notify_service": "Zugangsdaten senden an"
         },
         "data_description": {
-          "url": "Mit Port, z. B. http://server:8080",
+          "url": "Mit Port, z. B. http://server:8080. Mit http:// werden Ihre Zugangsdaten unverschlüsselt übertragen: Verwenden Sie https://, wenn Ihr Anbieter es unterstützt.",
           "notify_service": "Optional: Benachrichtigungsdienst (z. B. notify.mobile_app_phone), der nach dem Hinzufügen des Kontos den Server, den Benutzernamen (oder die MAC-Adresse) und das Ablaufdatum erhält, niemals das Passwort"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Zugangsdaten senden an"
         },
         "data_description": {
-          "url": "Mit Port, z. B. http://portal:80",
+          "url": "Mit Port, z. B. http://portal:80. Mit http:// werden Ihre Zugangsdaten unverschlüsselt übertragen: Verwenden Sie https://, wenn Ihr Anbieter es unterstützt.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "notify_service": "Optional: Benachrichtigungsdienst (z. B. notify.mobile_app_phone), der nach dem Hinzufügen des Kontos den Server, den Benutzernamen (oder die MAC-Adresse) und das Ablaufdatum erhält, niemals das Passwort"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC-Adresse"
         },
         "data_description": {
-          "url": "Mit Port, z. B. http://server:8080",
+          "url": "Mit Port, z. B. http://server:8080. Mit http:// werden Ihre Zugangsdaten unverschlüsselt übertragen: Verwenden Sie https://, wenn Ihr Anbieter es unterstützt.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Leer lassen, um das aktuelle Passwort zu behalten"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC-Adresse"
         },
         "data_description": {
-          "url": "Mit Port, z. B. http://server:8080",
+          "url": "Mit Port, z. B. http://server:8080. Mit http:// werden Ihre Zugangsdaten unverschlüsselt übertragen: Verwenden Sie https://, wenn Ihr Anbieter es unterstützt.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Leer lassen, um das aktuelle Passwort zu behalten"
         },

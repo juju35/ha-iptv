@@ -19,7 +19,7 @@
           "notify_service": "Send forbindelsesoplysningerne til"
         },
         "data_description": {
-          "url": "Inklusive porten, f.eks. http://server:8080",
+          "url": "Inklusive porten, f.eks. http://server:8080. Med http:// sendes dine loginoplysninger ukrypteret: brug https://, hvis din udbyder tilbyder det.",
           "notify_service": "Valgfrit: notifikationstjeneste (f.eks. notify.mobile_app_phone), der modtager serveren, brugernavnet (eller MAC-adressen) og udløbsdatoen, aldrig adgangskoden, når kontoen er tilføjet"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Send forbindelsesoplysningerne til"
         },
         "data_description": {
-          "url": "Inklusive porten, f.eks. http://portal:80",
+          "url": "Inklusive porten, f.eks. http://portal:80. Med http:// sendes dine loginoplysninger ukrypteret: brug https://, hvis din udbyder tilbyder det.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "notify_service": "Valgfrit: notifikationstjeneste (f.eks. notify.mobile_app_phone), der modtager serveren, brugernavnet (eller MAC-adressen) og udløbsdatoen, aldrig adgangskoden, når kontoen er tilføjet"
         }
@@ -46,7 +46,7 @@
           "mac": "MAC-adresse"
         },
         "data_description": {
-          "url": "Inklusive porten, f.eks. http://server:8080",
+          "url": "Inklusive porten, f.eks. http://server:8080. Med http:// sendes dine loginoplysninger ukrypteret: brug https://, hvis din udbyder tilbyder det.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Lad stå tomt for at beholde den nuværende adgangskode"
         }
@@ -60,7 +60,7 @@
           "mac": "MAC-adresse"
         },
         "data_description": {
-          "url": "Inklusive porten, f.eks. http://server:8080",
+          "url": "Inklusive porten, f.eks. http://server:8080. Med http:// sendes dine loginoplysninger ukrypteret: brug https://, hvis din udbyder tilbyder det.",
           "mac": "Format AA:BB:CC:DD:EE:FF",
           "password": "Lad stå tomt for at beholde den nuværende adgangskode"
         },

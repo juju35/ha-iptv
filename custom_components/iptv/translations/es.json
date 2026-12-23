@@ -19,7 +19,7 @@
           "notify_service": "Enviar los datos de conexión a"
         },
         "data_description": {
-          "url": "Incluido el puerto, p. ej. http://server:8080",
+          "url": "Incluido el puerto, p. ej. http://server:8080. Con http://, sus credenciales viajan sin cifrar: use https:// si su proveedor lo ofrece.",
           "notify_service": "Opcional: servicio de notificación (p. ej. notify.mobile_app_phone) que recibe el servidor, el usuario (o la dirección MAC) y la caducidad, nunca la contraseña, una vez añadida la cuenta"
         }
       },
@@ -32,7 +32,7 @@
           "notify_service": "Enviar los datos de conexión a"
         },
         "data_description": {
-          "url": "Incluido el puerto, p. ej. http://portal:80",
+          "url": "Incluido el puerto, p. ej. http://portal:80. Con http://, sus credenciales viajan sin cifrar: use https:// si su proveedor lo ofrece.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "notify_service": "Opcional: servicio de notificación (p. ej. notify.mobile_app_phone) que recibe el servidor, el usuario (o la dirección MAC) y la caducidad, nunca la contraseña, una vez añadida la cuenta"
         }
@@ -46,7 +46,7 @@
           "mac": "Dirección MAC"
         },
         "data_description": {
-          "url": "Incluido el puerto, p. ej. http://server:8080",
+          "url": "Incluido el puerto, p. ej. http://server:8080. Con http://, sus credenciales viajan sin cifrar: use https:// si su proveedor lo ofrece.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "password": "Déjalo vacío para conservar la contraseña actual"
         }
@@ -60,7 +60,7 @@
           "mac": "Dirección MAC"
         },
         "data_description": {
-          "url": "Incluido el puerto, p. ej. http://server:8080",
+          "url": "Incluido el puerto, p. ej. http://server:8080. Con http://, sus credenciales viajan sin cifrar: use https:// si su proveedor lo ofrece.",
           "mac": "Formato AA:BB:CC:DD:EE:FF",
           "password": "Déjalo vacío para conservar la contraseña actual"
         },
