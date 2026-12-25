@@ -98,6 +98,8 @@ export var IPTV_BANNER_CSS = `${iptvRooftopStyle()}
       .banner .scene { display: none; }
       .htext, .banner:has(.acts > *) .htext { right: calc(var(--iptv-btns, 8px) + 4px); }
     }
+    /* Two buttons or more on the narrowest cards: the title takes the icon's room */
+    @container (max-width: 220px) { .banner:has(.acts > :nth-child(2)) .htext .badge { display: none; } }
     /* The narrowest cards: the pill keeps its dot alone (its label in its tooltip) */
     @container (max-width: 200px) {
       .htext .head > .chip.st { padding: 4px; }
