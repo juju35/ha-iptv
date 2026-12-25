@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **Cards**: a round button at the top right of the header opens the panel on Subscriptions. Only the administrators see it, like the panel.
+
 ## 3.42.0 - 2026-12-23
 
 ### Features

@@ -1,5 +1,6 @@
 // IptvCardI18n — "bg"; a missing key falls back to English.
 export default {
+  open_panel: 'Отвори панела',
   default_title: 'IPTV абонамент',
   default_title_multi: 'IPTV абонаменти',
   loading: 'Зареждане…',

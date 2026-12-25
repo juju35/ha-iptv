@@ -47,7 +47,7 @@ export function iptvErr(lang, code) {
 }
 
 // Controls of a card that can hold the focus, in document order
-export var IPTV_FOCUSABLE = 'button, [data-entity][tabindex]';
+export var IPTV_FOCUSABLE = 'a.open-panel, button, [data-entity][tabindex]';
 
 // What identifies a control across re-renders: its tag, classes (but the transient spin), entity and subscription
 export function iptvFocusSig(el) {

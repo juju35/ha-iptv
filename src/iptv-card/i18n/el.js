@@ -1,5 +1,6 @@
 // IptvCardI18n — "el"; a missing key falls back to English.
 export default {
+  open_panel: 'Άνοιγμα πίνακα',
   default_title: 'Συνδρομή IPTV',
   default_title_multi: 'Συνδρομές IPTV',
   loading: 'Φόρτωση…',

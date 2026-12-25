@@ -61,19 +61,20 @@ export var IPTV_BANNER_CSS = `${iptvRooftopStyle()}
     /* The card's buttons (add, refresh, detail), 24 px frosted rounds on one line in the banner's top-right corner */
     .banner > .acts { position: absolute; z-index: 2; top: 5px; right: 5px; display: flex; gap: 4px; }
     .banner > .acts:empty { display: none; }
-    .banner > .acts button { all: unset; cursor: pointer; box-sizing: border-box; width: 24px; height: 24px; margin: 0; border-radius: 50%;
+    .banner > .acts :is(button, a) { all: unset; cursor: pointer; box-sizing: border-box; width: 24px; height: 24px; margin: 0; border-radius: 50%;
                              display: grid; place-items: center; --mdc-icon-size: 16px; color: #33506b; background: rgba(255,255,255,.55);
                              box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(4px); }
-    .banner > .acts button ha-icon { display: inline-flex; }
-    .banner > .acts button:hover { background: rgba(255,255,255,.75); color: #33506b; }
-    .night > .acts button { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
-    .night > .acts button:hover { background: rgba(255,255,255,.22); color: #fff; }
-    .banner > .acts button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
+    .banner > .acts :is(button, a) ha-icon { display: inline-flex; }
+    .banner > .acts :is(button, a):hover { background: rgba(255,255,255,.75); color: #33506b; }
+    .night > .acts :is(button, a) { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+    .night > .acts :is(button, a):hover { background: rgba(255,255,255,.22); color: #fff; }
+    .banner > .acts :is(button, a):focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
     .banner > .acts button.spin ha-icon { animation: spin 1s linear infinite; }
     /* With buttons, the picture is drawn smaller, its screen under them; the text keeps clear of both */
     .banner:has(.acts > *) { --iptv-btns: 34px; --iptv-scene-w: min(76px, 30%); --iptv-k: .67; }
     .banner:has(.acts > :nth-child(2)) { --iptv-btns: 62px; }
     .banner:has(.acts > :nth-child(3)) { --iptv-btns: 90px; }
+    .banner:has(.acts > :nth-child(4)) { --iptv-btns: 118px; }
     .banner:has(.acts > *) .htext { right: calc(max(var(--iptv-scene-w), var(--iptv-btns)) + 4px); }
     /* The status pill right after the title, a dot and its label in the state colour on frosted glass */
     .htext .head { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -97,6 +98,8 @@ export var IPTV_BANNER_CSS = `${iptvRooftopStyle()}
       .banner .scene { display: none; }
       .htext, .banner:has(.acts > *) .htext { right: calc(var(--iptv-btns, 8px) + 4px); }
     }
+    /* Two buttons or more on the narrowest cards: the title takes the icon's room */
+    @container (max-width: 220px) { .banner:has(.acts > :nth-child(2)) .htext .badge { display: none; } }
     /* The narrowest cards: the pill keeps its dot alone (its label in its tooltip) */
     @container (max-width: 200px) {
       .htext .head > .chip.st { padding: 4px; }

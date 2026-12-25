@@ -1,5 +1,6 @@
 // IptvCardI18n — "hu"; a missing key falls back to English.
 export default {
+  open_panel: 'Panel megnyitása',
   default_title: 'IPTV-előfizetés',
   default_title_multi: 'IPTV-előfizetések',
   loading: 'Betöltés…',

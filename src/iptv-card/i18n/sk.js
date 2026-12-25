@@ -1,5 +1,6 @@
 // IptvCardI18n — "sk"; a missing key falls back to English.
 export default {
+  open_panel: 'Otvoriť panel',
   default_title: 'Predplatné IPTV',
   default_title_multi: 'Predplatné IPTV',
   loading: 'Načítava sa…',
