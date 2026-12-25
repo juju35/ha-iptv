@@ -242,6 +242,8 @@ type: custom:iptv-card
 
 If a configured device no longer exists (for example after removing and re-adding an account, which gives it a new id), the card falls back to showing every subscription rather than an empty card.
 
+The round button at the top right of the header opens the panel on **Subscriptions** (administrators, like the panel).
+
 To show only some subscriptions, in a given order, list their devices (pick them in the visual editor):
 
 ```yaml

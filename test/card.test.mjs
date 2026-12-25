@@ -551,7 +551,7 @@ test('a phone-narrow header puts the title and its pill on a line of their own, 
     const narrow = containerBlock(css, 260);
     assert.match(narrow, /\.header \{ flex-wrap: wrap/);
     assert.match(narrow, /\.titles \{ order: 1; flex-basis: 100%/);
-    assert.match(narrow, /\.header > \.titles \+ button \{ margin-left: auto/);
+    assert.match(narrow, /\.header > \.titles \+ :is\(button, a\) \{ margin-left: auto/);
   }
 });
 
@@ -692,10 +692,10 @@ test('illustrated header: the status pill follows the title (dot and label in th
   const css = IptvMiniCard.CSS;
   // The buttons: one line of 24 px frosted rounds, 5 px from the banner's top-right corner, out of the text
   assert.match(rule(css, '.banner > .acts'), /position: absolute;[^}]*top: 5px; right: 5px;[^}]*display: flex; gap: 4px/);
-  const btn = rule(css, '.banner > .acts button');
+  const btn = rule(css, '.banner > .acts :is(button, a)');
   assert.match(btn, /width: 24px; height: 24px;/);
   assert.match(btn, /color: #33506b; background: rgba\(255,255,255,\.55\);/);
-  assert.match(rule(css, '.night > .acts button'), /color: #fff; background: rgba\(255,255,255,\.12\);/);
+  assert.match(rule(css, '.night > .acts :is(button, a)'), /color: #fff; background: rgba\(255,255,255,\.12\);/);
   // The pill: on the title row, 8 px after it, never cut (it goes under the other pills instead), a dot, no icon
   assert.match(rule(css, '.htext .head'), /display: flex; align-items: center; gap: 8px;/);
   assert.match(rule(css, '.htext .head > .chip.st'), /flex: none;[^}]*font-size: 11px; font-weight: 500;/);
@@ -745,4 +745,16 @@ test('the mini card folds back on a tap elsewhere (press and release outside) an
   mini._zoomed = true;
   mini.disconnectedCallback();
   assert.equal(mini._zoomed, false);
+});
+
+test('the header button opens the panel on Subscriptions, only with the panel (administrators)', () => {
+  const make = (panels) => {
+    const card = Object.create(IptvCard.prototype);
+    card._config = {};
+    card._hass = { language: 'en', panels };
+    return card;
+  };
+  assert.match(make({ 'iptv-config': {} })._openPanel(), /^<a class="open-panel" href="\/iptv-config\/accounts" title="Open the panel" aria-label="Open the panel">/);
+  assert.equal(make({})._openPanel(), '');
+  assert.equal(make(undefined)._openPanel(), '');
 });

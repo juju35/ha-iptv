@@ -67,6 +67,7 @@ ICONS = {
     "pencil": "M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z",
     "alert-outline": "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16",
     "clock-outline": "M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12.5,7H11V13L16.25,16.15L17,14.92L12.5,12.25V7Z",
+    "open-in-new": "M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z",
     "arrow-expand": "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z",
     "arrow-collapse": "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z",
     "router-network": "M5,9H19A2,2 0 0,1 21,11V15A2,2 0 0,1 19,17H5A2,2 0 0,1 3,15V11A2,2 0 0,1 5,9M5,11V15H19V11H5M6,12H8V14H6V12M10,12H12V14H10V12M14,12H16V14H14V12M11,3H13V7H11V3Z",
@@ -300,7 +301,7 @@ def mount(context, shot):
         """({states, entities, devices, dark, config, tag, zoom}) => {
           const el = document.createElement(tag);
           el.setConfig({type: `custom:${tag}`, ...config});
-          el.hass = {states, entities, devices, user: {is_admin: true}, language: "en", locale: {language: "en"}, themes: {darkMode: dark}, callService: () => Promise.resolve()};
+          el.hass = {states, entities, devices, panels: {"iptv-config": {}}, user: {is_admin: true}, language: "en", locale: {language: "en"}, themes: {darkMode: dark}, callService: () => Promise.resolve()};
           document.getElementById("root").appendChild(el);
           // A mouse click (detail: 1), so that no focus ring shows on the new button.
           if (zoom) el.shadowRoot.querySelector("button.zoom").dispatchEvent(new MouseEvent("click", {bubbles: true, composed: true, detail: 1}));
@@ -334,7 +335,7 @@ def mount_panel(context, shot):
           const el = document.createElement("iptv-panel");
           el.panel = {config: {hide_toolbar: "off"}};
           el.narrow = false;
-          el.hass = {states, entities, devices, user: {is_admin: true}, language: "en", locale: {language: "en"},
+          el.hass = {states, entities, devices, panels: {"iptv-config": {}}, user: {is_admin: true}, language: "en", locale: {language: "en"},
             themes: {darkMode: dark}, callService: () => Promise.resolve(),
             callWS: (msg) => Promise.resolve(msg.type === "iptv/accounts" ? {accounts}
               : msg.type === "iptv/get_credentials" ? {ok: true, password: "example-pass"}

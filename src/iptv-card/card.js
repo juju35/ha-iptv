@@ -60,6 +60,10 @@ export class IptvCard extends HTMLElement {
     .sect-head .sect-name { flex: 1 1 0; min-width: min(10ch, 100%); }
     button { background:none; border:none; cursor:pointer; color:var(--secondary-text-color); padding:8px; border-radius:50%; align-self: flex-start; display: flex; }
     button:hover { background: var(--secondary-background-color); }
+    /* The button that opens the panel: a link drawn as the other buttons of the header */
+    .open-panel { flex: none; padding: 8px; border-radius: 50%; align-self: flex-start; display: flex; color: var(--secondary-text-color); }
+    .open-panel:hover { background: var(--secondary-background-color); }
+    .open-panel:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
     button.spin ha-icon { animation: spin 1s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     /* Label and date share the line, the date goes under it when they no longer fit */
@@ -121,14 +125,14 @@ export class IptvCard extends HTMLElement {
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .header { flex-wrap: wrap; row-gap: 6px; }
       .titles { order: 1; flex-basis: 100%; }
-      .header > .titles + button { margin-left: auto; }
+      .header > .titles + :is(button, a) { margin-left: auto; }
       .header, .title-row { gap: 6px; }
-      .header > button:not(.zoom) { padding: 6px; }
+      .header > :is(button:not(.zoom), a) { padding: 6px; }
     }
     /* Phone width: a smaller badge and buttons keep them (and the mini card's detail button) on one line */
     @container (max-width: 200px) {
       .header > .badge { width: 32px; height: 32px; --mdc-icon-size: 20px; }
-      .header > button:not(.zoom) { padding: 4px; }
+      .header > :is(button:not(.zoom), a) { padding: 4px; }
     }
     /* Last resort (narrower than any section column): the status pills keep their icon only */
     @container (max-width: 120px) {
@@ -204,7 +208,7 @@ export class IptvCard extends HTMLElement {
     this._hass = hass;
     // Re-render only when one of our entities, a device name or the language changed
     // (and the dark mode, for the illustration's night picture)
-    var parts = [hass.language, !!hass.user?.is_admin, !!hass.themes?.darkMode];
+    var parts = [hass.language, !!hass.user?.is_admin, !!hass.panels?.['iptv-config'], !!hass.themes?.darkMode];
     this._subs().forEach((sub) => {
       parts.push(`${sub.device}:${sub.name}`);
       Object.keys(sub.ids).forEach((k) => {
@@ -390,6 +394,14 @@ export class IptvCard extends HTMLElement {
     return this._config.illustration !== false;
   }
 
+  // The header's round button that opens the panel, on Subscriptions. Nothing without the panel: Home Assistant leaves
+  // out of `hass.panels` the ones the user cannot open (this one is for administrators)
+  _openPanel() {
+    if (!this._hass?.panels?.['iptv-config']) return '';
+    var title = iptvEsc(this._t('open_panel'));
+    return `<a class="open-panel" href="/iptv-config/accounts" title="${title}" aria-label="${title}"><ha-icon icon="mdi:open-in-new"></ha-icon></a>`;
+  }
+
   // The banner: the wall and its TV (in the picture of `state`), the icon and `titles` on the left, `acts` (buttons) in
   // its top-right corner
   _banner(state, titles, acts) {
@@ -566,7 +578,7 @@ export class IptvCard extends HTMLElement {
 
     if (!this._root) { this._root = document.createElement('div'); this.shadowRoot.appendChild(this._root); }
     var focus = iptvFocusOf(this.shadowRoot, this._root);
-    var buttons = `${admin ? `<button class="add" title="${esc(this._t('add_btn'))}"><ha-icon icon="mdi:plus"></ha-icon></button>` : ''}
+    var buttons = `${this._openPanel()}${admin ? `<button class="add" title="${esc(this._t('add_btn'))}"><ha-icon icon="mdi:plus"></ha-icon></button>` : ''}
           <button class="refresh ${this._loading ? 'spin' : ''}" title="${esc(this._t(this._refreshFailed ? 'err_generic' : 'refresh'))}"><ha-icon icon="mdi:refresh"></ha-icon></button>`;
     var worst = iptvWorstState(states);
     var header;

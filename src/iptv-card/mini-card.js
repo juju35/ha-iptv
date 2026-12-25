@@ -22,6 +22,11 @@ export class IptvMiniCard extends IptvCard {
     .mini .body.below .head { flex-wrap: wrap; row-gap: 4px; }
     .mini .body.below .head > .name { flex: 1 1 calc(100% - 32px); }
     .mini .body.below .head:not(:has(> .zoom)) > .name { flex-basis: 100%; }
+    /* The button that opens the panel: the detail button's size, at its left */
+    .mini .head > .open-panel { padding: 4px; margin: -4px 0; --mdc-icon-size: 16px; }
+    .mini .head > .open-panel + .zoom { margin-left: -8px; }
+    .mini .body.below .head:has(> .open-panel) > .name { flex-basis: calc(100% - 32px); }
+    .mini .body.below .head:has(> .open-panel + .zoom) > .name { flex-basis: calc(100% - 64px); }
     .mini .body.below .head > .chip { order: 3; margin-left: 0; }
     .mini .body.dot-only .head > .chip .tx { display: none; } .mini .body.dot-only .head > .chip { padding: 1px 5px; }
     .rs { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: -4px; }
@@ -152,12 +157,12 @@ export class IptvMiniCard extends IptvCard {
         : subs.map((sub, i) => this._miniChip(sub, views[i], i)).join('');
     if (!this._root) { this._root = document.createElement('div'); this.shadowRoot.appendChild(this._root); }
     var worst = iptvWorstState(views.map((v) => v.state));
-    var head = `<div class="head"><div class="name">${iptvEsc(title)}</div>${this._miniStatus(views)}</div>
-            <div class="rs">${line}</div>`;
-    // Illustrated: the same banner as the full card, the two lines on its wall (the detail button in its top-right corner)
+    // Illustrated: the same banner as the full card, the two lines on its wall (the buttons in its top-right corner)
     var illustrated = this._illustrated();
+    var head = `<div class="head"><div class="name">${iptvEsc(title)}</div>${this._miniStatus(views)}${illustrated ? '' : this._openPanel()}</div>
+            <div class="rs">${line}</div>`;
     var inner = illustrated
-      ? this._banner(worst, head, '')
+      ? this._banner(worst, head, this._openPanel())
       : `<div class="mini">
           ${iptvBadge(worst)}
           <div class="body">

@@ -1,5 +1,6 @@
 // IptvCardI18n — "ru"; a missing key falls back to English.
 export default {
+  open_panel: 'Открыть панель',
   default_title: 'IPTV-подписка',
   default_title_multi: 'IPTV-подписки',
   loading: 'Загрузка…',

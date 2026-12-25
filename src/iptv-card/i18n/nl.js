@@ -1,5 +1,6 @@
 // IptvCardI18n — "nl"; a missing key falls back to English.
 export default {
+  open_panel: 'Paneel openen',
   default_title: 'IPTV-abonnement',
   default_title_multi: 'IPTV-abonnementen',
   loading: 'Laden…',

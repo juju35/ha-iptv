@@ -1,5 +1,6 @@
 // IptvCardI18n — "sr"; a missing key falls back to English.
 export default {
+  open_panel: 'Отвори панел',
   default_title: 'IPTV претплата',
   default_title_multi: 'IPTV претплате',
   loading: 'Учитавање…',

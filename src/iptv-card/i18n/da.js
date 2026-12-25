@@ -1,5 +1,6 @@
 // IptvCardI18n — "da"; a missing key falls back to English.
 export default {
+  open_panel: 'Åbn panelet',
   default_title: 'IPTV-abonnement',
   default_title_multi: 'IPTV-abonnementer',
   loading: 'Indlæser…',

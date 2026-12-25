@@ -1,5 +1,6 @@
 // IptvCardI18n — "en" (the source every other language follows).
 export default {
+  open_panel: 'Open the panel',
   default_title: 'IPTV subscription',
   default_title_multi: 'IPTV subscriptions',
   loading: 'Loading…',
