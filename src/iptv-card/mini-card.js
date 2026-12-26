@@ -169,11 +169,11 @@ export class IptvMiniCard extends IptvCard {
             ${head}
           </div>
         </div>`;
-    this._root.innerHTML = `
+    this._fill(`
       <style>${this.constructor.CSS}</style>
       <ha-card${illustrated ? ' class="ill mini-ill"' : ''}>
         ${inner}
-      </ha-card>${IPTV_SIZER}`;
+      </ha-card>${IPTV_SIZER}`);
     this._bindMoreInfo(subs);
   }
 
