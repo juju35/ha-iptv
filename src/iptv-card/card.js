@@ -594,12 +594,12 @@ export class IptvCard extends HTMLElement {
           ${buttons}
         </div>`;
     }
-    this._root.innerHTML = `
+    this._fill(`
       <style>${this.constructor.CSS}</style>
       <ha-card${this._illustrated() ? ' class="ill"' : ''}>
         ${header}
         ${body}
-      </ha-card>${IPTV_SIZER}`;
+      </ha-card>${IPTV_SIZER}`);
     this._root.querySelector('button.refresh').addEventListener('click', () => this._refresh());
     this._root.querySelector('button.add')?.addEventListener('click', () => this._openAdd());
     this._root.querySelectorAll('button.edit').forEach((el) => {
@@ -617,6 +617,28 @@ export class IptvCard extends HTMLElement {
     this._bindMoreInfo(subs);
     this._fitPill();
     iptvRefocus(this._root, focus);
+  }
+
+  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
+  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
+  // card, which moves its scroll position.
+  _fill(html) {
+    var root = this._root;
+    var card = root.querySelector('ha-card');
+    var next = card && document.createElement('template');
+    if (next) next.innerHTML = html;
+    var fresh = next?.content.querySelector('ha-card');
+    if (!fresh) {
+      root.innerHTML = html;
+      return;
+    }
+    for (const { name } of [...card.attributes]) card.removeAttribute(name);
+    for (const { name, value } of fresh.attributes) card.setAttribute(name, value);
+    card.replaceChildren(...fresh.childNodes);
+    var nodes = [...next.content.childNodes];
+    for (const node of [...root.childNodes]) if (node !== card) node.remove();
+    card.before(...nodes.slice(0, nodes.indexOf(fresh)));
+    card.after(...nodes.slice(nodes.indexOf(fresh) + 1));
   }
 
   // The banner's status pill, measured after each render and on a new width (in every language): it sits on the
