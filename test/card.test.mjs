@@ -568,9 +568,9 @@ test('the status pill is placed by measure: beside the whole title, else under t
   // Its dot alone at 200 px and less on the banner
   assert.ok(IptvCard.CSS.includes('@container (max-width: 200px) { .htext .head > .chip.st { padding: 4px; } .htext .head > .chip.st .tx { display: none; } }'));
   // Measured: the whole title's text width, the pills, the room on the row, and the banner's floor
-  const fit = IptvCard.prototype._fitPill.toString();
+  const fit = IptvCard.prototype._measurePill.toString();
   for (const part of ['textWidth(name)', "classList.add('below')", "classList.add('dot-only')", "querySelector('.ground')", 'scrollWidth <= tx.clientWidth'])
-    assert.ok(fit.includes(part), `_fitPill measures ${part}`);
+    assert.ok(fit.includes(part), `_measurePill measures ${part}`);
   const card = Object.create(IptvCard.prototype);
   card._fitPill(); // without a rendered card: nothing to do, no error
 });

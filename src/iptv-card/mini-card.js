@@ -5,6 +5,7 @@
 // lands in a dialog opened from the card (more-info) or a popup of the card is open.
 import { IPTV_SIZER, iptvBadge, iptvEsc, iptvFocusOf, iptvRefocus, iptvStateIcon, iptvWorstState } from "./i18n-helpers.js";
 import { IptvCard } from "./card.js";
+import { rcOn } from "./in-place-redraw.js";
 
 export class IptvMiniCard extends IptvCard {
   static CSS = `${IptvCard.CSS}
@@ -187,7 +188,7 @@ export class IptvMiniCard extends IptvCard {
     button.title = this._t(this._zoomed ? 'zoom_out' : 'zoom_in');
     button.setAttribute('aria-label', button.title);
     button.innerHTML = `<ha-icon icon="mdi:${this._zoomed ? 'arrow-collapse' : 'arrow-expand'}"></ha-icon>`;
-    button.addEventListener('click', (ev) => {
+    rcOn(button, 'click', (ev) => {
       ev.stopPropagation();
       this._zoomed = !this._zoomed;
       this._render();
