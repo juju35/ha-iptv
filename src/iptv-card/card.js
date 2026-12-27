@@ -3,6 +3,7 @@ import { IPTV_DOMAIN } from "./core.js";
 import { IPTV_SIZER, iptvBadge, iptvErr, iptvEsc, iptvFocusOf, iptvLang, iptvLocale, iptvMask, iptvRefocus, iptvStateIcon, iptvT, iptvWorstState, textWidth } from "./i18n-helpers.js";
 import { IPTV_BANNER_CSS, IPTV_THEMES, iptvIsNight, iptvSceneState } from "./illustrated-header.js";
 import { fitScene, iptvRooftopSvg } from "./rooftop.js";
+import { rcMorph, rcOn } from "./in-place-redraw.js";
 
 export var iptvUidSeq = 0;
 
@@ -600,45 +601,29 @@ export class IptvCard extends HTMLElement {
         ${header}
         ${body}
       </ha-card>${IPTV_SIZER}`);
-    this._root.querySelector('button.refresh').addEventListener('click', () => this._refresh());
-    this._root.querySelector('button.add')?.addEventListener('click', () => this._openAdd());
+    rcOn(this._root.querySelector('button.refresh'), 'click', () => this._refresh());
+    rcOn(this._root.querySelector('button.add'), 'click', () => this._openAdd());
     this._root.querySelectorAll('button.edit').forEach((el) => {
       var sub = subs[Number(el.dataset.sub)];
-      if (sub) el.addEventListener('click', () => this._openEditor(sub));
+      if (sub) rcOn(el, 'click', () => this._openEditor(sub));
     });
     this._root.querySelectorAll('button.del').forEach((el) => {
       var sub = subs[Number(el.dataset.sub)];
-      if (sub) el.addEventListener('click', () => this._confirmDelete(sub));
+      if (sub) rcOn(el, 'click', () => this._confirmDelete(sub));
     });
     this._root.querySelectorAll('button.view').forEach((el) => {
       var sub = subs[Number(el.dataset.sub)];
-      if (sub) el.addEventListener('click', () => this._openView(sub));
+      if (sub) rcOn(el, 'click', () => this._openView(sub));
     });
     this._bindMoreInfo(subs);
     this._fitPill();
     iptvRefocus(this._root, focus);
   }
 
-  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
-  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
-  // card, which moves its scroll position.
+  // Writes the card in place (see rcMorph): the nodes stay, so the page keeps its scroll position, the card its
+  // animations and its focus.
   _fill(html) {
-    var root = this._root;
-    var card = root.querySelector('ha-card');
-    var next = card && document.createElement('template');
-    if (next) next.innerHTML = html;
-    var fresh = next?.content.querySelector('ha-card');
-    if (!fresh) {
-      root.innerHTML = html;
-      return;
-    }
-    for (const { name } of [...card.attributes]) card.removeAttribute(name);
-    for (const { name, value } of fresh.attributes) card.setAttribute(name, value);
-    card.replaceChildren(...fresh.childNodes);
-    var nodes = [...next.content.childNodes];
-    for (const node of [...root.childNodes]) if (node !== card) node.remove();
-    card.before(...nodes.slice(0, nodes.indexOf(fresh)));
-    card.after(...nodes.slice(nodes.indexOf(fresh) + 1));
+    rcMorph(this._root, html);
   }
 
   // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
@@ -712,8 +697,8 @@ export class IptvCard extends HTMLElement {
       // A button for the keyboard and screen readers too: Tab to reach it, Enter or Space to open it
       el.setAttribute('role', 'button');
       el.setAttribute('tabindex', '0');
-      el.addEventListener('click', () => this._moreInfo(entityId));
-      el.addEventListener('keydown', (ev) => {
+      rcOn(el, 'click', () => this._moreInfo(entityId));
+      rcOn(el, 'keydown', (ev) => {
         if (ev.key !== 'Enter' && ev.key !== ' ') return;
         ev.preventDefault();
         this._moreInfo(entityId);
@@ -757,10 +742,10 @@ export class IptvCard extends HTMLElement {
         <button class="act cancel">${esc(this._t('edit_cancel'))}</button>
         <button class="act primary">${esc(this._t('edit_save'))}</button>
       </div>`;
-    modal.querySelector('.cancel').addEventListener('click', () => this._closeEditor());
-    modal.querySelector('.primary').addEventListener('click', () => this._submitEditor());
+    rcOn(modal.querySelector('.cancel'), 'click', () => this._closeEditor());
+    rcOn(modal.querySelector('.primary'), 'click', () => this._submitEditor());
     modal.querySelectorAll('input').forEach((el) => {
-      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') this._submitEditor(); });
+      rcOn(el, 'keydown', (e) => { if (e.key === 'Enter') this._submitEditor(); });
     });
     this._focusModal(modal, 'input');
   }
@@ -807,8 +792,8 @@ export class IptvCard extends HTMLElement {
     var modal = document.createElement('div');
     modal.className = 'backdrop';
     modal.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="iptv-dialog-title" tabindex="-1">${innerHtml}</div>`;
-    modal.addEventListener('click', (e) => { if (e.target === modal) this._closeEditor(); });
-    modal.addEventListener('keydown', (e) => {
+    rcOn(modal, 'click', (e) => { if (e.target === modal) this._closeEditor(); });
+    rcOn(modal, 'keydown', (e) => {
       if (e.key === 'Tab') this._trapTab(e, modal);
       if (e.key !== 'Escape') return;
       // Only this popup: not a Home Assistant dialog the card is in
@@ -863,8 +848,8 @@ export class IptvCard extends HTMLElement {
         </div>
       `);
     this._delDevice = sub.device;
-    modal.querySelector('.cancel').addEventListener('click', () => this._closeEditor());
-    modal.querySelector('.danger').addEventListener('click', () => this._deleteAccount());
+    rcOn(modal.querySelector('.cancel'), 'click', () => this._closeEditor());
+    rcOn(modal.querySelector('.danger'), 'click', () => this._deleteAccount());
     // Cancel, not Remove: Enter right after opening does not delete the account
     this._focusModal(modal, '.cancel');
   }
@@ -920,10 +905,10 @@ export class IptvCard extends HTMLElement {
           ? field('url', 'text') + field('mac', 'text')
           : field('url', 'text') + field('username', 'text') + field('password', 'password');
     };
-    sel.addEventListener('change', renderFields);
+    rcOn(sel, 'change', renderFields);
     renderFields();
-    modal.querySelector('.cancel').addEventListener('click', () => this._closeEditor());
-    modal.querySelector('.primary').addEventListener('click', () => this._submitAdd());
+    rcOn(modal.querySelector('.cancel'), 'click', () => this._closeEditor());
+    rcOn(modal.querySelector('.primary'), 'click', () => this._submitAdd());
     this._focusModal(modal, '.prov');
   }
 
@@ -985,11 +970,11 @@ export class IptvCard extends HTMLElement {
     modal.querySelectorAll('.view-row').forEach((row, i) => {
       var r = rows[i];
       var copy = row.querySelector('button.copy');
-      copy.addEventListener('click', () => this._copy(copy, r[1]));
+      rcOn(copy, 'click', () => this._copy(copy, r[1]));
       var reveal = row.querySelector('button.reveal');
-      if (reveal) reveal.addEventListener('click', () => this._toggleSecret(row, reveal, r));
+      if (reveal) rcOn(reveal, 'click', () => this._toggleSecret(row, reveal, r));
     });
-    modal.querySelector('.cancel').addEventListener('click', () => this._closeEditor());
+    rcOn(modal.querySelector('.cancel'), 'click', () => this._closeEditor());
     this._focusModal(modal, 'button.copy');
   }
 
@@ -1008,7 +993,7 @@ export class IptvCard extends HTMLElement {
   _modalError(modal, titleKey, error) {
     var esc = iptvEsc;
     modal.querySelector('.modal').innerHTML = `<h3 id="iptv-dialog-title">${esc(this._t(titleKey))}</h3><div class="err">${esc(this._err(error))}</div><div class="modal-actions"><button class="act cancel">${esc(this._t('edit_cancel'))}</button></div>`;
-    modal.querySelector('.cancel').addEventListener('click', () => this._closeEditor());
+    rcOn(modal.querySelector('.cancel'), 'click', () => this._closeEditor());
     this._focusModal(modal, '.cancel');
   }
 
