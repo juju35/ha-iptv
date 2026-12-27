@@ -104,8 +104,7 @@ customElements.define("ha-icon", class extends HTMLElement {
   attributeChangedCallback() { this._draw(); }
   _draw() {
     const path = ICONS[(this.getAttribute("icon") || "").replace("mdi:", "")] || "";
-    this.style.display = "inline-flex";
-    this.innerHTML = '<svg viewBox="0 0 24 24" style="width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);fill:currentColor"><path d="' + path + '"/></svg>';
+    this.innerHTML = '<style>ha-icon{display:inline-flex}</style><svg viewBox="0 0 24 24" style="width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);fill:currentColor"><path d="' + path + '"/></svg>';
   }
 });
 customElements.define("ha-switch", class extends HTMLElement {
