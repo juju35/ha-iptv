@@ -75,6 +75,8 @@ This is a **standalone integration** (its own integration, with its own card) â€
 - Modules share one scope, so top-level names stay unique across modules; a new module must be listed in its `index.js`.
 - Translations: one file per language in `src/<stem>/i18n/<lang>.js` (`export default { â€¦ };`), gathered by the table file next to them and rebuilt into a single object literal at build for `scripts/i18n-split.mjs`.
 - `test/*.test.mjs` evaluate the assembled source (`test/source.mjs`), not a built file.
+- The release adds a `.gz` next to each JavaScript file: Home Assistant serves it in the file's place. Replacing a file of an
+  installed release by hand means removing its `.gz` too.
 
 ## Translations
 - English is the source. Keep every language in sync when a user-facing string changes.
