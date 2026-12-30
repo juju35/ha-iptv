@@ -131,7 +131,7 @@ The credentials are stored in the config entry together with the server URL (use
 | Refresh interval | `60` min | How often the server is queried (minimum 5) |
 | Notify before expiration | `7` days | Persistent notification when the subscription expires within this many days, `0` to disable |
 | Health check interval | `5` min | How often the server is checked with a light request (account info only) |
-| Test a channel's video stream | on | During each health check, briefly open a channel to confirm it plays (uses one connection slot, skipped while every slot is in use; Stalker portals do not report their slots, so there it is skipped while a refresh is using the portal session); health shows `stream_ko` if it fails |
+| Test a channel's video stream | on | During each health check, briefly open a channel to confirm it plays (on a Stalker portal, up to 5 channels until one plays; uses one connection slot, skipped while every slot is in use; Stalker portals do not report their slots, so there it is skipped while a refresh is using the portal session); health shows `stream_ko` if it fails |
 
 The notification names the account and its expiration date, is refreshed once a day while the account is in that window (dismissing it silences it until the next day), also reports an expired account, and disappears once the subscription is renewed.
 

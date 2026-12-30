@@ -147,6 +147,23 @@ def french_summary(categories: dict[str, list[str] | None]) -> dict[str, Any] | 
 # ── Video stream probe ──────────────────────────────────────────────────────
 
 STREAM_TIMEOUT = aiohttp.ClientTimeout(total=15, sock_connect=6, sock_read=10)
+# Stalker: channels tried before the stream is reported as not playing
+STREAM_MAX_CHANNELS = 5
+STREAM_MAX_SECONDS = 40  # no new channel after that
+# Titles that portals put between the channels ("#### FRANCE ####", "=== SPORT ==="): nothing to play
+_SEPARATOR_RE = re.compile(r"^\s*([#=*~_+•●▬═─━★☆|-])\1")
+# A link without its stream number ("live.php?mac=…&stream=&extension=ts")
+_NO_STREAM_RE = re.compile(r"([?&]stream=)(?=&|$)")
+_STREAM_ID_RE = re.compile(r"(?:[?&]stream=|/ch/)(\d+)")
+
+
+def _complete_link(url: str, channel: dict[str, Any]) -> str:
+    """Put the stream number back in a link that lost it, from the channel's own command."""
+    if not _NO_STREAM_RE.search(url):
+        return url
+    found = _STREAM_ID_RE.search(str(channel["cmd"]))
+    number = found.group(1) if found else str(channel.get("id") or "")
+    return _NO_STREAM_RE.sub(lambda m: m.group(1) + number, url) if number.isdigit() else url
 
 
 async def _probe_stream(session: aiohttp.ClientSession, url: str, headers: dict[str, str]) -> dict[str, Any]:
@@ -693,19 +710,75 @@ class StalkerClient:
         return {"channels": channels, "movies": movies, "series": series}
 
     async def async_test_stream(self) -> dict[str, Any]:
-        """Probe the first live channel via create_link. ok True/False/None."""
+        """Probe a few live channels via create_link. ok True/False/None."""
         async with self._use():
             return await self._test_stream()
 
-    async def _test_stream(self) -> dict[str, Any]:
-        try:
-            js = await self._get({"type": "itv", "action": "get_ordered_list", "genre": "*", "p": "1"})
-        except IptvError as err:
-            return {"ok": None, "channel": None, "latency_ms": None, "error": _safe_err(err)}
+    async def _channels(self, genre: str) -> list[dict[str, Any]]:
+        """Playable channels on the first page of a genre ("*" for all of them)."""
+        js = await self._get({"type": "itv", "action": "get_ordered_list", "genre": genre, "p": "1"})
         data = js.get("data") if isinstance(js, dict) else None
-        first = data[0] if isinstance(data, list) and data else None
-        if not isinstance(first, dict) or not first.get("cmd"):
-            return {"ok": None, "channel": None, "latency_ms": None, "error": "no channel"}
+        if not isinstance(data, list):
+            return []
+        return [
+            c
+            for c in data
+            if isinstance(c, dict) and c.get("cmd") and not _SEPARATOR_RE.match(str(c.get("name") or ""))
+        ]
+
+    async def _test_channels(self) -> AsyncIterator[dict[str, Any]]:
+        """Channels to probe: the first of the portal, the first of each French genre, then the next ones."""
+        first = await self._channels("*")
+        for channel in first[:1]:
+            yield channel
+        with contextlib.suppress(IptvError):
+            genres = await self._get({"type": "itv", "action": "get_genres"})
+            french = [
+                str(genre["id"])
+                for genre in (genres if isinstance(genres, list) else [])
+                if isinstance(genre, dict)
+                and genre.get("id")
+                and str(genre.get("censored")) != "1"
+                and is_french(genre.get("title"))
+            ]
+            # One request each: a portal can have dozens of them, empty or all answered with the same list
+            for genre_id in french[:STREAM_MAX_CHANNELS]:
+                for channel in (await self._channels(genre_id))[:1]:
+                    yield channel
+        for channel in first[1:]:
+            yield channel
+
+    async def _test_stream(self) -> dict[str, Any]:
+        """Probe channels until one plays: a single one can be off the air."""
+        failed: dict[str, Any] | None = None
+        unknown: dict[str, Any] = {"ok": None, "channel": None, "latency_ms": None, "error": "no channel"}
+        seen: set[str] = set()
+        start = time.monotonic()
+        try:
+            async with contextlib.aclosing(self._test_channels()) as channels:
+                async for channel in channels:
+                    if str(channel["cmd"]) in seen:
+                        continue
+                    seen.add(str(channel["cmd"]))
+                    res = await self._probe_channel(channel)
+                    if res["ok"]:
+                        return res
+                    if res["ok"] is False:
+                        failed = failed or res
+                    else:
+                        unknown = res
+                    if len(seen) >= STREAM_MAX_CHANNELS or time.monotonic() - start > STREAM_MAX_SECONDS:
+                        break
+        except IptvError as err:
+            if not seen:
+                unknown["error"] = _safe_err(err)
+        if failed is None:
+            return unknown
+        tried = f" ({len(seen)} channels tried)" if len(seen) > 1 else ""
+        return {**failed, "error": f"{failed['error']}{tried}"}
+
+    async def _probe_channel(self, first: dict[str, Any]) -> dict[str, Any]:
+        """Ask the portal for a channel's link and open it. ok True/False/None."""
         name = str(first.get("name") or first.get("id") or "")
         try:
             link = await self._get(
@@ -723,6 +796,7 @@ class StalkerClient:
         url = cmd.split()[-1] if isinstance(cmd, str) and cmd else None
         if not url or "://" not in url:
             return {"ok": False, "channel": name, "latency_ms": None, "error": "no stream link"}
+        url = _complete_link(url, first)
         # create_link can hand the stream to another host (CDN / load
         # balancer), and _probe_stream follows redirects: the session token
         # and the MAC cookie are only sent to the portal host itself
