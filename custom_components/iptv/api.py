@@ -733,15 +733,18 @@ class StalkerClient:
             yield channel
         with contextlib.suppress(IptvError):
             genres = await self._get({"type": "itv", "action": "get_genres"})
-            for genre in genres if isinstance(genres, list) else []:
-                if (
-                    isinstance(genre, dict)
-                    and genre.get("id")
-                    and str(genre.get("censored")) != "1"
-                    and is_french(genre.get("title"))
-                ):
-                    for channel in (await self._channels(str(genre["id"])))[:1]:
-                        yield channel
+            french = [
+                str(genre["id"])
+                for genre in (genres if isinstance(genres, list) else [])
+                if isinstance(genre, dict)
+                and genre.get("id")
+                and str(genre.get("censored")) != "1"
+                and is_french(genre.get("title"))
+            ]
+            # One request each: a portal can have dozens of them, empty or all answered with the same list
+            for genre_id in french[:STREAM_MAX_CHANNELS]:
+                for channel in (await self._channels(genre_id))[:1]:
+                    yield channel
         for channel in first[1:]:
             yield channel
 
@@ -771,7 +774,8 @@ class StalkerClient:
                 unknown["error"] = _safe_err(err)
         if failed is None:
             return unknown
-        return {**failed, "error": f"{failed['error']} ({len(seen)} channels tried)"}
+        tried = f" ({len(seen)} channels tried)" if len(seen) > 1 else ""
+        return {**failed, "error": f"{failed['error']}{tried}"}
 
     async def _probe_channel(self, first: dict[str, Any]) -> dict[str, Any]:
         """Ask the portal for a channel's link and open it. ok True/False/None."""

@@ -8,7 +8,7 @@ import aiohttp
 import pytest
 from aiohttp import web
 
-from custom_components.iptv.api import StalkerClient, _complete_link
+from custom_components.iptv.api import STREAM_MAX_CHANNELS, StalkerClient, _complete_link
 
 MAC = "00:1A:79:00:00:01"
 SEPARATOR = {"id": "900", "name": "#### NEWS ####", "cmd": "ffmpeg http://localhost/ch/900_"}
@@ -97,3 +97,21 @@ async def test_link_without_stream_number(aiohttp_server):
 def test_complete_link_keeps_a_complete_link():
     url = "http://portal.example/play/live.php?stream=5&extension=ts"
     assert _complete_link(url, _channel(77)) == url
+
+
+@pytest.mark.parametrize("page", [[], [_channel(1)]])
+async def test_many_french_genres_do_not_flood_the_portal(page):
+    """Genres that are empty, or that all return the same channel, are not all asked."""
+    client = StalkerClient(None, "http://portal.example", MAC)
+    asked: list[str] = []
+
+    async def answer(params: dict[str, str]):
+        asked.append(params["action"])
+        if params["action"] == "get_genres":
+            return [{"id": str(n), "title": f"FR | {n}"} for n in range(1, 61)]
+        return {"data": page} if params["action"] == "get_ordered_list" else None
+
+    client._get = answer
+    result = await client.async_test_stream()
+    assert asked.count("get_ordered_list") == 1 + STREAM_MAX_CHANNELS
+    assert result["error"] == ("no stream link" if page else "no channel")

@@ -6,7 +6,7 @@
 - The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.
 
 ### Fixes
-- Stalker: the video stream test tries up to 5 channels (the first of the portal, then the first of each French genre) instead of only the first one, skips the titles that portals put between channels (`#### NEWS ####`), and fills in the stream number when the portal returns a link without it. A working account is no longer refused or shown as Stream KO for one of these reasons.
+- Stalker: the video stream test tries up to 5 channels (the first of the portal, then the first of a few French genres) instead of only the first one, skips the titles that portals put between channels (`#### NEWS ####`), and fills in the stream number when the portal returns a link without it. A working account is no longer refused or shown as Stream KO for one of these reasons.
 
 ## 3.43.3 - 2026-12-30
 
