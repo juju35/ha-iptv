@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Figyelmeztetés lejárat előtt',
   ed_language: 'Nyelv',
   ed_zoom: 'Részletek gomb',
+  ed_animations: 'Animációk',
   ed_illustration: 'Illusztrált fejléc',
   ed_illustration_theme: 'Illusztráció témája',
   theme_auto: 'Automatikus (a témát követi)',

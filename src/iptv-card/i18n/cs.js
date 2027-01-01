@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Upozornit před vypršením',
   ed_language: 'Jazyk',
   ed_zoom: 'Tlačítko podrobností',
+  ed_animations: 'Animace',
   ed_illustration: 'Ilustrované záhlaví',
   ed_illustration_theme: 'Motiv ilustrace',
   theme_auto: 'Automaticky (podle motivu)',

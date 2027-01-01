@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Waarschuwen voor het verlopen',
   ed_language: 'Taal',
   ed_zoom: 'Detailknop',
+  ed_animations: 'Animaties',
   ed_illustration: 'Geïllustreerde koptekst',
   ed_illustration_theme: 'Thema van de illustratie',
   theme_auto: 'Automatisch (volgt het thema)',

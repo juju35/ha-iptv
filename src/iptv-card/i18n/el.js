@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Προειδοποίηση πριν από τη λήξη',
   ed_language: 'Γλώσσα',
   ed_zoom: 'Κουμπί λεπτομερειών',
+  ed_animations: 'Κινούμενα σχέδια',
   ed_illustration: 'Εικονογραφημένη κεφαλίδα',
   ed_illustration_theme: 'Θέμα εικονογράφησης',
   theme_auto: 'Αυτόματο (ακολουθεί το θέμα)',

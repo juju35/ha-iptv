@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Предупреждать до окончания',
   ed_language: 'Язык',
   ed_zoom: 'Кнопка подробностей',
+  ed_animations: 'Анимации',
   ed_illustration: 'Иллюстрированный заголовок',
   ed_illustration_theme: 'Тема иллюстрации',
   theme_auto: 'Автоматически (по теме)',

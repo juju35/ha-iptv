@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Avertizare înainte de expirare',
   ed_language: 'Limbă',
   ed_zoom: 'Buton de detalii',
+  ed_animations: 'Animații',
   ed_illustration: 'Antet ilustrat',
   ed_illustration_theme: 'Tema ilustrației',
   theme_auto: 'Automat (urmează tema)',

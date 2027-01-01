@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Opozorilo pred potekom',
   ed_language: 'Jezik',
   ed_zoom: 'Gumb za podrobnosti',
+  ed_animations: 'Animacije',
   ed_illustration: 'Ilustrirana glava',
   ed_illustration_theme: 'Tema ilustracije',
   theme_auto: 'Samodejno (sledi temi)',

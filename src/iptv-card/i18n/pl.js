@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Ostrzeżenie przed wygaśnięciem',
   ed_language: 'Język',
   ed_zoom: 'Przycisk szczegółów',
+  ed_animations: 'Animacje',
   ed_illustration: 'Ilustrowany nagłówek',
   ed_illustration_theme: 'Motyw ilustracji',
   theme_auto: 'Automatycznie (według motywu)',

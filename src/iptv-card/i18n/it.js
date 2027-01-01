@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Avviso prima della scadenza',
   ed_language: 'Lingua',
   ed_zoom: 'Pulsante dettagli',
+  ed_animations: 'Animazioni',
   ed_illustration: 'Intestazione illustrata',
   ed_illustration_theme: 'Tema dell’illustrazione',
   theme_auto: 'Automatico (segue il tema)',

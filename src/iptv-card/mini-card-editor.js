@@ -32,6 +32,7 @@ export class IptvMiniCardEditor extends HTMLElement {
         // Defaults stay out of the YAML
         if (value.zoom === true) delete value.zoom;
         if (value.illustration === true) delete value.illustration;
+        if (value.animations === true) delete value.animations;
         if (value.illustration_theme === 'auto') delete value.illustration_theme;
         this._config = value;
         this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: value }, bubbles: true, composed: true }));
@@ -39,7 +40,7 @@ export class IptvMiniCardEditor extends HTMLElement {
       this.appendChild(this._form);
     }
     this._form.hass = this._hass;
-    this._form.data = { show_title: true, illustration: true, illustration_theme: 'auto', zoom: true, ...this._config };
+    this._form.data = { show_title: true, illustration: true, animations: true, illustration_theme: 'auto', zoom: true, ...this._config };
   }
 }
 
