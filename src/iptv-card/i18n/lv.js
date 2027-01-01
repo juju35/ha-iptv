@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Brīdināt pirms derīguma beigām',
   ed_language: 'Valoda',
   ed_zoom: 'Detaļu poga',
+  ed_animations: 'Animācijas',
   ed_illustration: 'Ilustrēta galvene',
   ed_illustration_theme: 'Ilustrācijas motīvs',
   theme_auto: 'Automātiski (seko tēmai)',

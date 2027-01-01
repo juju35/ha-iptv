@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Varna före utgång',
   ed_language: 'Språk',
   ed_zoom: 'Detaljknapp',
+  ed_animations: 'Animationer',
   ed_illustration: 'Illustrerad rubrik',
   ed_illustration_theme: 'Illustrationstema',
   theme_auto: 'Automatiskt (följer temat)',

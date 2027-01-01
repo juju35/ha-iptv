@@ -77,6 +77,7 @@ export default {
   ed_warning_days: 'Advar før udløb',
   ed_language: 'Sprog',
   ed_zoom: 'Detaljeknap',
+  ed_animations: 'Animationer',
   ed_illustration: 'Illustreret overskrift',
   ed_illustration_theme: 'Illustrationstema',
   theme_auto: 'Automatisk (følger temaet)',

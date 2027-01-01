@@ -160,6 +160,7 @@ export class IptvCard extends HTMLElement {
         { name: 'title', selector: { text: {} } },
         { name: 'show_title', default: true, selector: { boolean: {} } },
         { name: 'illustration', default: true, selector: { boolean: {} } },
+        { name: 'animations', default: true, selector: { boolean: {} } },
         { name: 'illustration_theme', default: 'auto', selector: { select: { mode: 'dropdown', options:
           IPTV_THEMES.map((v) => ({ value: v, label: iptvT(lang, `theme_${v}`) })) } } },
         { name: 'devices', selector: { device: { integration: IPTV_DOMAIN, multiple: true } } },

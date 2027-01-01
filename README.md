@@ -266,6 +266,7 @@ devices:
 | `show_title` | ❌ | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
 | `warning_days` | ❌ | `7` | Turns orange when fewer days than this are left |
 | `illustration` | ❌ | `true` | Illustrated header (both cards): a rooftop at dusk with a satellite dish and a big screen that shows live channels while the subscriptions are fine, a red cross when one is in error and standby when there is none; the icon takes the state colour. `false` keeps the classic header |
+| `animations` | ❌ | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | ❌ | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `language` | ❌ | Auto | Force language: `en`, `fr`, `de`, `es`, `it`, `nl`, `pt`, `pl`, `ro`, `da`, `sv`, `bg`, `ru`, `uk`, `hu`, `sk`, `cs`, `sl`, `lv`, `el`, `sr` or `sr-Latn` (auto-detects from HA settings) |
 
